@@ -1,0 +1,249 @@
+---
+/** Review across perspectives and models: who hands what to whom, and the phases inside one perspective. */
+import { l } from "../../data/l10n";
+import type { Locale } from "../../i18n/locales";
+import ScrollHint from "../ScrollHint.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const TITLE = l(
+  "Review across perspectives and models: a person briefs the orchestrator, the orchestrator sends a brief to every perspective, and inside each perspective three models write independent studies, the manager builds a matrix of agreements and disagreements, a debate round and a convergence round follow, and the perspective report goes back to the orchestrator",
+  "Review přes perspektivy a modely: člověk zadá orchestrátorovi, orchestrátor pošle brief každé perspektivě a v každé perspektivě napíšou tři modely nezávislé studie, manažer z nich sestaví matici shod a rozporů, následuje kolo diskuse a kolo sbíhání a report perspektivy se vrací orchestrátorovi",
+);
+const DESC = l(
+  "Top row: a person sets the brief, decides and gives the go; the orchestrator chooses the perspectives, writes the briefs and composes the synthesis; the report goes to the team. Below, one of several perspectives, led by its manager. Phase 1: models A, B and C write studies without knowing about each other. The manager builds a matrix of agreements and disagreements. Round 1: each model reads all three studies, defends or corrects its position and criticises the others. Round 2, only for points still open: the positions converge on a shared proposal. The manager writes the perspective report and checks in the code whatever the debate did not settle; refuted findings are moved aside, never deleted.",
+  "Horní řada: člověk dává zadání, rozhoduje a spouští; orchestrátor volí perspektivy, píše briefy a skládá syntézu; report jde týmu. Pod tím jedna z několika perspektiv, kterou vede manažer. Fáze 1: modely A, B a C píšou studie, aniž o sobě vědí. Manažer sestaví matici shod a rozporů. Kolo 1: každý model čte všechny tři studie, obhajuje nebo opravuje svou pozici a kritizuje ostatní. Kolo 2, jen pro body, které zůstaly otevřené: pozice se sbíhají ke společnému návrhu. Manažer napíše report perspektivy a v kódu sám ověří, co diskuse neuzavřela; vyvrácené nálezy přesune stranou, nikdy je nemaže.",
+);
+
+const TOP = {
+  person: [l("Person", "Člověk"), l("brief · decisions · go", "zadání · rozhodnutí · start")],
+  orch: [l("Orchestrator", "Orchestrátor"), l("perspectives · briefs · synthesis", "perspektivy · briefy · syntéza")],
+  report: [l("Report", "Report"), l("for the team · raw data", "pro tým · surová data")],
+} as const;
+const HANDOFF = l("brief ↓  report ↑", "brief ↓  report ↑");
+const PANEL = l("One of the perspectives · led by its manager", "Jedna z perspektiv · vede ji manažer");
+const COLS = [
+  l("Phase 1 · studies", "Fáze 1 · studie"),
+  l("Manager", "Manažer"),
+  l("Round 1 · debate", "Kolo 1 · diskuse"),
+  l("Round 2 · converge", "Kolo 2 · sbíhání"),
+  l("Manager", "Manažer"),
+];
+const MODELS = [l("model A", "model A"), l("model B", "model B"), l("model C", "model C")];
+const MATRIX = [l("Matrix", "Matice"), l("agree · disagree", "shody · rozpory")];
+const OUT = [l("Report", "Report"), l("of the perspective", "perspektivy")];
+const NOTES = [
+  [l("independent,", "nezávisle,"), l("unaware of each other", "o sobě nevědí")],
+  [l("each reads", "každý čte"), l("all three studies", "všechny tři studie")],
+  [l("open points", "jen body, které"), l("only", "zůstaly otevřené")],
+];
+const CHECK = l(
+  "The manager checks in the code whatever the debate did not settle. Refuted findings move aside, never deleted.",
+  "Co diskuse neuzavřela, manažer sám ověří v kódu. Vyvrácené nálezy přesune stranou, nikdy je nemaže.",
+);
+const LEGEND = l("accent: the manager's steps · bold outline: a person decides", "oranžově: kroky manažera · tučný rámeček: rozhoduje člověk");
+
+const W = 1010;
+const H = 470;
+const TOP_Y = 14;
+const TOP_H = 58;
+const PANEL_X = 20;
+const PANEL_Y = 124;
+const PANEL_W = 958;
+const PANEL_H = 300;
+const PILL_W = 150;
+const PILL_H = 32;
+const ROWS = [236, 280, 324];
+const MID = 280;
+const BOX_H = 64;
+// Column left edges: studies, matrix, round 1, round 2, report.
+const CX = [44, 244, 444, 644, 834];
+const CW = [PILL_W, 150, PILL_W, PILL_W, 128];
+const cx = (i: number) => CX[i] + CW[i] / 2;
+const fan = (i: number) => MID - 12 + i * 12;
+---
+
+<div class="scroll hscroll" tabindex="0" role="region" aria-label={TITLE[locale]}>
+  <svg
+    class="review"
+    data-diagram="review-flow"
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-labelledby="review-flow-t"
+    aria-describedby="review-flow-d"
+  >
+    <title id="review-flow-t">{TITLE[locale]}</title>
+    <desc id="review-flow-d">{DESC[locale]}</desc>
+    <defs>
+      <marker id="rf-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" />
+      </marker>
+    </defs>
+
+    <!-- top row: person → orchestrator → report -->
+    <g class="node person">
+      <rect x="20" y={TOP_Y} width="210" height={TOP_H} rx="10" />
+      <text class="head" x="125" y={TOP_Y + 25} font-size="15" text-anchor="middle">{TOP.person[0][locale]}</text>
+      <text class="who" x="125" y={TOP_Y + 45} font-size="13" text-anchor="middle">{TOP.person[1][locale]}</text>
+    </g>
+    <g class="node">
+      <rect x="320" y={TOP_Y} width="360" height={TOP_H} rx="10" />
+      <text class="head" x="500" y={TOP_Y + 25} font-size="15" text-anchor="middle">{TOP.orch[0][locale]}</text>
+      <text class="who" x="500" y={TOP_Y + 45} font-size="13" text-anchor="middle">{TOP.orch[1][locale]}</text>
+    </g>
+    <g class="node">
+      <rect x="768" y={TOP_Y} width="210" height={TOP_H} rx="10" />
+      <text class="head" x="873" y={TOP_Y + 25} font-size="15" text-anchor="middle">{TOP.report[0][locale]}</text>
+      <text class="who" x="873" y={TOP_Y + 45} font-size="13" text-anchor="middle">{TOP.report[1][locale]}</text>
+    </g>
+    <line class="arrow" x1="232" y1={TOP_Y + TOP_H / 2} x2="316" y2={TOP_Y + TOP_H / 2} marker-end="url(#rf-head)" />
+    <line class="arrow" x1="682" y1={TOP_Y + TOP_H / 2} x2="764" y2={TOP_Y + TOP_H / 2} marker-end="url(#rf-head)" />
+    <line class="arrow" x1="500" y1={TOP_Y + TOP_H + 2} x2="500" y2={PANEL_Y - 16} marker-start="url(#rf-head)" marker-end="url(#rf-head)" />
+    <text class="note" x="514" y={TOP_Y + TOP_H + 32} font-size="13">{HANDOFF[locale]}</text>
+
+    <!-- one perspective, with the others stacked behind it -->
+    <rect class="stack" x={PANEL_X + 12} y={PANEL_Y - 12} width={PANEL_W} height={PANEL_H} rx="14" />
+    <rect class="stack" x={PANEL_X + 6} y={PANEL_Y - 6} width={PANEL_W} height={PANEL_H} rx="14" />
+    <rect class="panel" x={PANEL_X} y={PANEL_Y} width={PANEL_W} height={PANEL_H} rx="14" />
+    <text class="panel-t" x={PANEL_X + 18} y={PANEL_Y + 28} font-size="14">{PANEL[locale]}</text>
+
+    {
+      COLS.map((c, i) => (
+        <text class:list={["col", { acc: i === 1 || i === 4 }]} x={cx(i)} y={PANEL_Y + 66} font-size="13" text-anchor="middle">
+          {c[locale]}
+        </text>
+      ))
+    }
+
+    <!-- the three models in phase 1, round 1 and round 2 (round 2 dashed: only when points stay open) -->
+    {
+      [0, 2, 3].map((col) =>
+        ROWS.map((y, r) => (
+          <g class:list={["pill", { optional: col === 3 }]}>
+            <rect x={CX[col]} y={y - PILL_H / 2} width={PILL_W} height={PILL_H} rx={PILL_H / 2} />
+            <text x={cx(col)} y={y + 5} font-size="13" text-anchor="middle">
+              {MODELS[r][locale]}
+            </text>
+          </g>
+        )),
+      )
+    }
+
+    <!-- the manager's steps -->
+    <g class="mgr">
+      <rect x={CX[1]} y={MID - BOX_H / 2} width={CW[1]} height={BOX_H} rx="10" />
+      <text class="head" x={cx(1)} y={MID - 4} font-size="14" text-anchor="middle">{MATRIX[0][locale]}</text>
+      <text class="who" x={cx(1)} y={MID + 16} font-size="13" text-anchor="middle">{MATRIX[1][locale]}</text>
+    </g>
+    <g class="mgr">
+      <rect x={CX[4]} y={MID - BOX_H / 2} width={CW[4]} height={BOX_H} rx="10" />
+      <text class="head" x={cx(4)} y={MID - 4} font-size="14" text-anchor="middle">{OUT[0][locale]}</text>
+      <text class="who" x={cx(4)} y={MID + 16} font-size="13" text-anchor="middle">{OUT[1][locale]}</text>
+    </g>
+
+    {
+      ROWS.map((y, r) => (
+        <g>
+          <line class="arrow" x1={CX[0] + PILL_W + 2} y1={y} x2={CX[1] - 3} y2={fan(r)} marker-end="url(#rf-head)" />
+          <line class="arrow" x1={CX[1] + CW[1] + 2} y1={fan(r)} x2={CX[2] - 3} y2={y} marker-end="url(#rf-head)" />
+          <line class="arrow" x1={CX[2] + PILL_W + 2} y1={y} x2={CX[3] - 3} y2={y} marker-end="url(#rf-head)" />
+          <line class="arrow" x1={CX[3] + PILL_W + 2} y1={y} x2={CX[4] - 3} y2={fan(r)} marker-end="url(#rf-head)" />
+        </g>
+      ))
+    }
+
+    {
+      [0, 2, 3].map((col, i) => (
+        <text class="note" x={cx(col)} y={ROWS[2] + 42} font-size="13" text-anchor="middle">
+          <tspan x={cx(col)}>{NOTES[i][0][locale]}</tspan>
+          <tspan x={cx(col)} dy="17">{NOTES[i][1][locale]}</tspan>
+        </text>
+      ))
+    }
+
+    <text class="check" x={PANEL_X + 18} y={PANEL_Y + PANEL_H - 18} font-size="13">{CHECK[locale]}</text>
+    <text class="note" x={PANEL_X} y={H - 8} font-size="13">{LEGEND[locale]}</text>
+  </svg>
+</div>
+<ScrollHint locale={locale} />
+
+<style>
+  .scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    margin-top: 1.75rem;
+  }
+  .review {
+    display: block;
+    width: 100%;
+    /* 860 / 1010 keeps 13 px labels ≥ 11 px rendered in a phone box and fits the 880 px desktop column. */
+    min-width: 53.75rem;
+    overflow: visible;
+  }
+  marker path {
+    fill: var(--mute);
+  }
+  .arrow {
+    stroke: var(--mute);
+    stroke-width: 1.5;
+  }
+  .node rect {
+    fill: var(--bg);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .node.person rect {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+  .head {
+    fill: var(--ink);
+    font-weight: 700;
+  }
+  .who,
+  .note,
+  .check {
+    fill: var(--mute);
+  }
+  .stack {
+    fill: var(--bg);
+    stroke: var(--line);
+    stroke-dasharray: 4 4;
+  }
+  .panel {
+    fill: var(--tint);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .panel-t {
+    fill: var(--ink);
+    font-weight: 700;
+  }
+  .col {
+    fill: var(--ink);
+    font-weight: 700;
+  }
+  .col.acc {
+    fill: var(--acc-text);
+  }
+  .pill rect {
+    fill: var(--bg);
+    stroke: var(--mute);
+    stroke-width: 1.25;
+  }
+  .pill.optional rect {
+    stroke-dasharray: 5 4;
+  }
+  .pill text {
+    fill: var(--ink);
+  }
+  .mgr rect {
+    fill: var(--bg);
+    stroke: var(--acc);
+    stroke-width: 2;
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 id: planning
-order: 6
+order: 7
 title: "Planning with AI: decision maps and visual plans"
 summary: "Large, foggy work is turned into decisions before any code. Specs are reviewed as interactive plans that never leave the machine, and a person always picks the direction."
 ---
@@ -27,7 +27,7 @@ export const locale = "en";
 
 <Detail locale={locale}>
 
-### Decision maps
+## Decision maps
 
 Work that does not fit in one session gets a **map** (the Wayfinder skill from an open-source set): a destination, standing notes and a glossary, the decisions so far, what is not yet specified, and what is out of scope. Under the map sit decision tickets, one per open question, settled one at a time, usually in a session where the agent questions me rather than codes. The rule is *plan, don't do*: a map produces decisions, not code. The tracker is plain markdown in the git-replicated state, so a map travels between machines and the glossary keeps agents and people on the same words.
 
@@ -39,7 +39,7 @@ Work that does not fit in one session gets a **map** (the Wayfinder skill from a
   <p>Each later widget is its own map that only references the layout map. The layout map is never reopened.</p>
 </div>
 
-### Visual plans and recaps, fully local
+## Visual plans and recaps, fully local
 
 A spec is reviewed as an interactive **visual plan** (Agent-Native): diagrams, file maps, annotated code, open questions, sometimes a clickable prototype. A **recap** does the same for a finished change, for a reviewer or a tester. The person answers and comments inside the plan; the agent reads the feedback. It is the flow's formal spec format, not a markdown file. The plan tool itself is a choice, not part of the contract: a popular alternative is [HumanLayer](https://www.humanlayer.dev/), a shared workspace where design docs and plans are versioned artifacts that people and agents annotate inline. It could take the same place behind the same review step, which is exactly what a modular flow contract is for.
 

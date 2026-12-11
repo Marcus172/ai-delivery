@@ -50,7 +50,7 @@ git-tracked files: `git add -N <file>` a new file before running `npm run nda` o
 | --- | --- |
 | `src/pages/` | Routes. EN at `/…`, CS at `/cs/…`; each page is a thin wrapper over a view. |
 | `src/views/` | Page bodies shared by both locales. |
-| `src/content/ai-delivery/{en,cs}/NN-*.mdx` | AI Delivery chapters, one file per chapter per locale. |
+| `src/content/ai-delivery/{en,cs}/NN-*.mdx` | AI Delivery chapters, one file per chapter per locale; the first is the hub's introduction, the rest are pages under it. |
 | `src/data/*.ts` | Copy and figures as `l(en, cs)` pairs: landing, CV, journey, offer, metrics. |
 | `src/components/diagrams/` | Inline SVG diagrams with localized labels. |
 | `src/i18n/` | Locales, routes, UI strings, date formatting. |

@@ -10,7 +10,7 @@ import { Figure, PersonaPipeline, Stat } from "../../../components/chapter";
 import reviewDecisions from "../../../assets/wins/brand-voice/review-document-decisions-cs.png";
 import reviewOverview from "../../../assets/wins/brand-voice/review-document-overview-cs.png";
 
-import { localizedPath } from "../../../i18n/routes";
+import { subPagePath } from "../../../i18n/routes";
 
 export const locale = "cs";
 
@@ -85,7 +85,7 @@ Vrácený soubor uzavře kruh. Pipeline ho nejdřív ověří proti běhu, ze kt
 
 ## Součást vývoje, ne jednorázový audit
 
-Persona je plugin v&nbsp;týmovém <a href={localizedPath(locale, "ai-delivery", "enablement")}>marketplace</a>, takže ji má každý agent v&nbsp;delivery flow všude, kde se text píše nebo kontroluje: při vývoji rozhraní i&nbsp;backendu, při kontrole analýzy a&nbsp;zadání klienta i&nbsp;při revizi návrhu ve Figmě. Nové texty vznikají rovnou podle pravidel, takže by flow nemělo přinášet nové chyby. Audit zůstává jako samostatný běh: jednou za vydání zkontroluje aplikaci jako celek.
+Persona je plugin v&nbsp;týmovém <a href={subPagePath(locale, "ai-delivery", "enablement")}>marketplace</a>, takže ji má každý agent v&nbsp;delivery flow všude, kde se text píše nebo kontroluje: při vývoji rozhraní i&nbsp;backendu, při kontrole analýzy a&nbsp;zadání klienta i&nbsp;při revizi návrhu ve Figmě. Nové texty vznikají rovnou podle pravidel, takže by flow nemělo přinášet nové chyby. Audit zůstává jako samostatný běh: jednou za vydání zkontroluje aplikaci jako celek.
 
 A&nbsp;nekončí u&nbsp;tohoto kódu. Texty, které zákazník čte, dodávají i&nbsp;jiní dodavatelé, mobilní aplikace, poskytovatel přihlášení (OIDC), web klienta a&nbsp;další, a&nbsp;audit je bere jako zdroje. Značka se tak kontroluje tam, kde ji zákazník čte, ne jen tam, kde ji píšeme my.
 

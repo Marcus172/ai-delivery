@@ -124,7 +124,7 @@ for (const locale of LOCALES) {
       await page.goto(`${PREFIX[locale]}wins/along-the-way/`);
       const prev = page.locator('nav.pager a[rel="prev"]');
       await expect(prev).toHaveAttribute("href", `${PREFIX[locale]}wins/${CASES[CASES.length - 1]}/`);
-      await expect(page.locator(`nav.pager a[href="${PREFIX[locale]}ai-delivery/#offer"]`)).toHaveCount(1);
+      await expect(page.locator(`nav.pager a[href="${PREFIX[locale]}ai-delivery/offer/"]`)).toHaveCount(1);
     });
 
     test("a click anywhere on a case card opens the case", async ({ page }) => {

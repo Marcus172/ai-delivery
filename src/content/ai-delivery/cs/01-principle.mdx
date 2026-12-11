@@ -5,7 +5,7 @@ title: "Proces zůstává. Mravenčí práci dělá AI."
 summary: "Způsob práce pod delivery flow je starší než agenti v něm; kontrakt, který ho zapisuje, je nový. Změnilo se, kdo píše, ne kdo rozhoduje."
 ---
 import { Detail, FlowBand, Glance, Note, Point, Stat } from "../../../components/chapter";
-import { localizedPath } from "../../../i18n/routes";
+import { localizedPath, subPagePath } from "../../../i18n/routes";
 
 export const locale = "cs";
 
@@ -38,12 +38,12 @@ Kroky jsou zapsané v&nbsp;kontraktu jako invarianty, takže se kontrolují, mí
 
 Změnila se mravenčí práce. Agent přečte tiket i&nbsp;přílohy, navrhne varianty specifikace, napíše test a&nbsp;kód ve vlastním pracovišti, pustí lokální repliku CI brány a&nbsp;připraví poznámky pro testery. Člověk klade otázky, vybere variantu, spustí odevzdání a&nbsp;schválí, co dorazí ke klientovi.
 
-**Ručně téměř nic, nikdy sto procent.** Kódu píšu sám velmi málo; rozhoduju o&nbsp;něm celém. Nic se nemerguje, neposílá ani nevydává bez výslovného kroku člověka. Není to opatrnost pro opatrnost. Brány ve čtvrté kapitole existují proto, že agentovi, kterého nejde zastavit u&nbsp;brány, nejde u&nbsp;brány ani věřit, a&nbsp;proto, že stejné brány musí platit i&nbsp;pro kolegy, kteří AI nikdy neotevřou.
+**Ručně téměř nic, nikdy sto procent.** Kódu píšu sám velmi málo; rozhoduju o&nbsp;něm celém. Nic se nemerguje, neposílá ani nevydává bez výslovného kroku člověka. Není to opatrnost pro opatrnost. <a href={subPagePath(locale, "ai-delivery", "guardrails")}>Brány, které platí i&nbsp;bez AI</a>, existují proto, že agentovi, kterého nejde zastavit u&nbsp;brány, nejde u&nbsp;brány ani věřit, a&nbsp;proto, že stejné brány musí platit i&nbsp;pro kolegy, kteří AI nikdy neotevřou.
 
 Znalost procesu z&nbsp;doby před AI mi zároveň říká, které kroky zrychlí (čtení, návrhy, kontroly, porty) a&nbsp;které ne (rozhodnout, co má produkt dělat, zvážit kompromis, nést chybu). Proto je jediné číslo o&nbsp;tom, o&nbsp;kolik rychleji pracuji já, odhad a&nbsp;stojí stranou od měřených výsledků týmu.
 
 </Detail>
 
 <Note>
-  <strong>Co tahle stránka neříká.</strong> Nikde netvrdí, že AI nahradila práci týmu, že každá role denně pracuje v&nbsp;plném flow, ani že nástroj z&nbsp;někoho udělal desetinásobného inženýra. Měřená čísla na stránce <a href={localizedPath(locale, "wins", "results")}>Výsledky a&nbsp;případy</a> uvádějí své období i&nbsp;výhrady; odhad výše zůstává odhadem.
+  <strong>Co AI Delivery netvrdí.</strong> Nikde netvrdí, že AI nahradila práci týmu, že každá role denně pracuje v&nbsp;plném flow, ani že nástroj z&nbsp;někoho udělal desetinásobného inženýra. Měřená čísla na stránce <a href={localizedPath(locale, "wins", "results")}>Výsledky a&nbsp;případy</a> uvádějí své období i&nbsp;výhrady; odhad výše zůstává odhadem.
 </Note>

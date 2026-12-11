@@ -94,9 +94,14 @@ For the reader who gives it a minute. Content:
 - Journey is the *why and how*; the CV page is the factual list. Overlap is intentional.
 - Names on Journey *(builder's call)*: past employers **and** past clients may be named exactly as they already appear in the author's CV (ApiTree/Česká spořitelna, Gloat, Valatron/Veolia, Phrase, nangu.TV, Diebold Nixdorf/Lloyds, FutureTek). **The 2026 chapter is anonymized and does not refer to any bank** — "current role at a fintech vendor".
 
-### 5.3 AI Delivery — the long, detailed page
+### 5.3 AI Delivery — a hub and one page per chapter
 
-Long-form with a sticky chapter table of contents (desktop) / collapsible TOC (mobile). Every number labeled **measured** (with source type and period) or **estimate**. Every chapter has at least one diagram or visualization.
+The AI Delivery page is a hub: the claim, then the first chapter (the principle) in full as the introduction, then
+one card per further chapter (number, title, summary) and the way to Wins & cases. Each further chapter is its own
+page at `/ai-delivery/<chapter id>/`, numbered 01–07, with the hub as the way back and the previous and next chapter
+at the end (the first one leads back to the introduction); old `#<chapter id>` anchors on the hub forward to the
+chapter's page, and `#principle` lands on the introduction. Two levels only: a method
+that belongs to a chapter is a section of that chapter, not a page under it. Every number labeled **measured** (with source type and period) or **estimate**. Every chapter has at least one diagram or visualization.
 
 Context sentence used throughout: *a large product monorepo with several parallel release lines and a cross-functional team of developers, analysts and testers.* **Decided by the author: AI Delivery never refers to a bank or to the client's industry** — the presentation must stand on the method, not on the client.
 

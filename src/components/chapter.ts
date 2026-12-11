@@ -1,4 +1,4 @@
-/** Everything an MDX body (AI Delivery chapter, Results, case) may embed, one import line per file. */
+/** Everything an MDX body (AI Delivery chapter, Results, case, method page) may embed, one import line per file. */
 export { default as Note } from "./Note.astro";
 export { default as Glance } from "./blocks/Glance.astro";
 export { default as Point } from "./blocks/Point.astro";
@@ -19,6 +19,7 @@ export { default as MigrationBand } from "./diagrams/MigrationBand.astro";
 export { default as OfferCards } from "./diagrams/OfferCards.astro";
 export { default as PersonaPipeline } from "./diagrams/PersonaPipeline.astro";
 export { default as ResultsGrid } from "./diagrams/ResultsGrid.astro";
+export { default as ReviewFlow } from "./diagrams/ReviewFlow.astro";
 export { default as RoleMatrix } from "./diagrams/RoleMatrix.astro";
 export { default as Steps } from "./diagrams/Steps.astro";
 export { default as TestPyramid } from "./diagrams/TestPyramid.astro";

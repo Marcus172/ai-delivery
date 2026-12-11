@@ -8,7 +8,7 @@ import { LOCALES, type Locale } from "../../src/i18n/locales";
 
 const CONTENT = join(__dirname, "../../src/content");
 const ROOT = join(CONTENT, "ai-delivery");
-const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "enablement", "planning", "offer"] as const;
+const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "review", "enablement", "planning", "offer"] as const;
 const CASE_IDS = ["brand-voice", "accessibility", "tailwind", "stack", "security"] as const;
 
 type Chapter = { file: string; id: string; order: number; title: string; summary: string; teaser?: string; body: string };
@@ -40,7 +40,7 @@ const RESULTS = Object.fromEntries(
 /** Every MDX body on the site: AI Delivery chapters, case pages and Results. The copy rules hold for all of them. */
 const ALL = LOCALES.flatMap((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l]]);
 const DIAGRAM_RE =
-  /<(AuditShape|Steps|A11yLifecycle|A11yAgents|FlowBand|FlowLayers|ToolMap|GatesTable|RoleMatrix|DecisionTrail|PersonaPipeline|TestPyramid|MigrationBand|ResultsGrid|OfferCards|ToolLayers|Glance|Point|Facts|Fact|Detail)\b/g;
+  /<(AuditShape|Steps|A11yLifecycle|A11yAgents|FlowBand|FlowLayers|ToolMap|GatesTable|RoleMatrix|DecisionTrail|PersonaPipeline|ReviewFlow|TestPyramid|MigrationBand|ResultsGrid|OfferCards|ToolLayers|Glance|Point|Facts|Fact|Detail)\b/g;
 const diagrams = (c: Chapter) => [...c.body.matchAll(DIAGRAM_RE)].map((m) => m[1]);
 
 const denylist = loadDenylistText();
@@ -62,7 +62,7 @@ describe("ai-delivery chapters", () => {
     for (const c of ALL) expect(`${c.title} ${c.summary} ${c.teaser ?? ""}`, c.file).not.toMatch(/&[#\w]+;/);
   });
 
-  it("exist for both locales, all seven", () => {
+  it("exist for both locales, all eight", () => {
     for (const l of LOCALES) expect(BY_LOCALE[l].map((c) => c.id), l).toEqual([...CHAPTER_IDS]);
   });
 
@@ -118,6 +118,15 @@ describe("ai-delivery chapters", () => {
       for (const r of rules) {
         expect(matchesRule(r, text), `${c.file}: ${r.label}`).toBe(false);
       }
+    }
+  });
+
+  it("are pages of their own: section headings start at h2 and nothing links to a chapter anchor", () => {
+    for (const c of LOCALES.flatMap((l) => BY_LOCALE[l])) {
+      const first = /^(#{2,})\s/m.exec(c.body);
+      if (first) expect(first[1], c.file).toBe("##");
+      expect(c.body, c.file).not.toMatch(/\]\(#(principle|flow|tooling|guardrails|enablement|planning|offer)\)/);
+      expect(c.body, c.file).not.toMatch(/localizedPath\(locale, "ai-delivery", "/);
     }
   });
 

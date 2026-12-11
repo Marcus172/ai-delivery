@@ -10,7 +10,7 @@ import { Figure, PersonaPipeline, Stat } from "../../../components/chapter";
 import reviewDecisions from "../../../assets/wins/brand-voice/review-document-decisions-en.png";
 import reviewOverview from "../../../assets/wins/brand-voice/review-document-overview-en.png";
 
-import { localizedPath } from "../../../i18n/routes";
+import { subPagePath } from "../../../i18n/routes";
 
 export const locale = "en";
 
@@ -85,7 +85,7 @@ The returned file closes the loop. The pipeline first checks it against the run 
 
 ## Part of everyday development, not a one-off audit
 
-The persona ships as a plugin in the team's <a href={localizedPath(locale, "ai-delivery", "enablement")}>marketplace</a>, so every agent in the delivery flow has it wherever text is written or checked: building the UI and the back-end, checking an analysis or the client's brief, reviewing a Figma design. New strings follow the rules from the start, so the flow should not bring in new errors. The audit stays as a separate run: once per release it checks the application as a whole.
+The persona ships as a plugin in the team's <a href={subPagePath(locale, "ai-delivery", "enablement")}>marketplace</a>, so every agent in the delivery flow has it wherever text is written or checked: building the UI and the back-end, checking an analysis or the client's brief, reviewing a Figma design. New strings follow the rules from the start, so the flow should not bring in new errors. The audit stays as a separate run: once per release it checks the application as a whole.
 
 It also reaches past this codebase. The text a customer reads comes from other suppliers too, the mobile app, the sign-in (OIDC) provider, the client's website and more, and the audit takes them in as sources. The brand is checked where the customer reads it, not only where we write it.
 

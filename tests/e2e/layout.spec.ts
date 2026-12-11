@@ -7,6 +7,7 @@ const PAGES: Array<[string, string]> = [
   ["", `${BASE}cs/`],
   ["journey/", `${BASE}cs/journey/`],
   ["ai-delivery/", `${BASE}cs/ai-delivery/`],
+  ["ai-delivery/guardrails/", `${BASE}cs/ai-delivery/guardrails/`],
   ["wins/", `${BASE}cs/wins/`],
   ["wins/tailwind/", `${BASE}cs/wins/tailwind/`],
   ["wins/stack/", `${BASE}cs/wins/stack/`],
@@ -17,6 +18,7 @@ const PAGES: Array<[string, string]> = [
   ["cs/", BASE],
   ["cs/journey/", `${BASE}journey/`],
   ["cs/ai-delivery/", `${BASE}ai-delivery/`],
+  ["cs/ai-delivery/offer/", `${BASE}ai-delivery/offer/`],
   ["cs/wins/", `${BASE}wins/`],
   ["cs/wins/brand-voice/", `${BASE}wins/brand-voice/`],
   ["cs/wins/along-the-way/", `${BASE}wins/along-the-way/`],
@@ -186,7 +188,7 @@ const SCALE: Array<[number, number]> = [
 for (const [width, rootPx] of SCALE) {
   test(`root font size is ${rootPx}px at ${width}px and nothing overflows sideways`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    for (const url of ["", "journey/", "ai-delivery/", "wins/", "wins/brand-voice/", "toolkit/", "cv/"]) {
+    for (const url of ["", "journey/", "ai-delivery/", "ai-delivery/tooling/", "wins/", "wins/brand-voice/", "toolkit/", "cv/"]) {
       await page.goto(`${BASE}${url}`);
       const { root, overflow } = await page.evaluate(() => ({
         root: parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -200,7 +202,7 @@ for (const [width, rootPx] of SCALE) {
 
 test("CS display headings leave room for diacritics", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["cs/", "cs/ai-delivery/"]) {
+  for (const path of ["cs/", "cs/ai-delivery/", "cs/ai-delivery/guardrails/"]) {
     await page.goto(`${BASE}${path}`);
     const ratios = await page.evaluate(() =>
       [document.querySelector("h1"), ...document.querySelectorAll("h2")]
@@ -219,7 +221,7 @@ test.describe("mobile diagrams (390 px)", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("role matrix fits a 390 px screen", async ({ page }) => {
-    for (const path of ["ai-delivery/", "cs/ai-delivery/"]) {
+    for (const path of ["ai-delivery/enablement/", "cs/ai-delivery/enablement/"]) {
       await page.goto(`${BASE}${path}`);
       const sizes = await page.locator('[data-diagram="role-matrix"]').evaluate((svg) => {
         const el = svg.closest(".scroll") as HTMLElement;
@@ -230,7 +232,7 @@ test.describe("mobile diagrams (390 px)", () => {
   });
 
   test("overflowing diagram regions say they scroll", async ({ page }) => {
-    for (const path of ["ai-delivery/", "cs/ai-delivery/", "wins/along-the-way/"]) {
+    for (const path of ["ai-delivery/tooling/", "cs/ai-delivery/tooling/", "ai-delivery/guardrails/", "wins/along-the-way/"]) {
       await page.goto(`${BASE}${path}`);
       const regions = await page.locator(".hscroll").evaluateAll((els) =>
         els.map((el) => {
@@ -247,7 +249,7 @@ test.describe("mobile diagrams (390 px)", () => {
   });
 
   test("a hint appears when a hidden overflowing region is revealed", async ({ page }) => {
-    await page.goto(`${BASE}ai-delivery/`);
+    await page.goto(`${BASE}ai-delivery/tooling/`);
     // No diagram lives inside a <details> today, so move one into a closed one and open it.
     await page.evaluate(() => {
       const region = [...document.querySelectorAll<HTMLElement>(".hscroll")].find((el) => el.scrollWidth > el.clientWidth)!;
@@ -357,7 +359,7 @@ test.describe("anchors clear the sticky mobile rail", () => {
 test("lead paragraphs keep a readable measure", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   // Measured in characters of the paragraph's own font, not in pixels: CI fonts render wider than a Mac's.
-  for (const path of ["", "journey/", "wins/", "ai-delivery/", "cs/journey/"]) {
+  for (const path of ["", "journey/", "wins/", "ai-delivery/", "ai-delivery/principle/", "cs/journey/"]) {
     await page.goto(`${BASE}${path}`);
     const measures = await page.locator(".lead").evaluateAll((els) =>
       els.map((el) => {

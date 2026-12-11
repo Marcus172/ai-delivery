@@ -43,7 +43,7 @@ export const locale = "en";
 
 <Detail locale={locale}>
 
-### Operations, not tools
+## Operations, not tools
 
 <Facts label="Operations, not tools">
   <Fact k="Seven operations">Where am I, who is online, create a workspace, run a command there, deliver a brief to an agent, what is running, archive.</Fact>
@@ -53,7 +53,7 @@ export const locale = "en";
   <Fact k="My choice">Paseo: free, an end-to-end relay, a command line for everything, a daemon as a service, a mobile app. Parallel work on many tickets uses the token budget to the full, which is why it spans the fleet.</Fact>
 </Facts>
 
-### The fleet in the contract
+## The fleet in the contract
 
 Two more extension points, not a tool. Without them the flow behaves exactly as on one machine.
 
@@ -71,7 +71,7 @@ A few rules came from failures, not from design:
   <Fact k="Remote shell">An emergency tool, not the transport. Workspaces, agents and briefs go through the tool's control plane; files and commands go over ssh with checksums and exit codes, because the tool's keystroke delivery proved unreliable.</Fact>
 </Facts>
 
-### State of the work: a git replica and ledgers
+## State of the work: a git replica and ledgers
 
 One git repository, replicated to every machine, holds everything the flow knows about the work.
 
@@ -81,7 +81,7 @@ One git repository, replicated to every machine, holds everything the flow knows
   <Fact k="Ledgers">What the orchestration loop has already done, so it never repeats itself: pull requests reviewed at which commit, fixes checked against every newer release line, tickets the morning briefing has shown. Each machine writes only its own file and the loop reads the union, so ledgers never conflict.</Fact>
 </Facts>
 
-### Configuration: a chezmoi profile
+## Configuration: a chezmoi profile
 
 <Facts label="Configuration">
   <Fact k="Contents">The shell setup, the personal layer of the flow, agent settings, hooks and personal skills, the services that keep the daemons running, and the secrets, encrypted with age.</Fact>
@@ -89,7 +89,7 @@ One git repository, replicated to every machine, holds everything the flow knows
   <Fact k="A new machine">Joins through a guided setup skill. A doctor runs about twenty checks per machine (versions, ssh in both directions, ports, keychain, profile, plugins), each failing line with the exact step that fixes it.</Fact>
 </Facts>
 
-### When memory runs short
+## When memory runs short
 
 <Facts label="When memory runs short">
   <Fact k="Before">Under the default service settings, running out of memory once stopped the whole agent daemon with every agent in it.</Fact>

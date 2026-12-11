@@ -43,7 +43,7 @@ export const locale = "cs";
 
 <Detail locale={locale}>
 
-### Operace, ne nástroje
+## Operace, ne nástroje
 
 <Facts label="Operace, ne nástroje">
   <Fact k="Sedm operací">Kde jsem, kdo je online, založ pracoviště, spusť v&nbsp;něm příkaz, doruč agentovi brief, co běží, archivuj.</Fact>
@@ -53,7 +53,7 @@ export const locale = "cs";
   <Fact k="Moje volba">Paseo: zdarma, end-to-end relay, příkazová řádka na všechno, daemon jako služba, mobilní aplikace. Paralelní práce na mnoha tiketech naplno využije rozpočet tokenů, a&nbsp;proto sahá přes flotilu.</Fact>
 </Facts>
 
-### Flotila v&nbsp;kontraktu
+## Flotila v&nbsp;kontraktu
 
 Dva další body rozšíření, ne nástroj. Bez nich se flow chová přesně jako na jednom stroji.
 
@@ -71,7 +71,7 @@ Pár pravidel vzešlo ze selhání, ne z&nbsp;návrhu:
   <Fact k="Vzdálený shell">Nouzový nástroj, ne transport. Pracoviště, agenti a&nbsp;briefy jdou přes control plane nástroje; soubory a&nbsp;příkazy přes ssh s&nbsp;kontrolními součty a&nbsp;návratovými kódy, protože doručování kláves v&nbsp;nástroji se ukázalo jako nespolehlivé.</Fact>
 </Facts>
 
-### Stav práce: git replika a&nbsp;ledgery
+## Stav práce: git replika a&nbsp;ledgery
 
 Jeden git repozitář, replikovaný na každý stroj, drží všechno, co flow o&nbsp;práci ví.
 
@@ -81,7 +81,7 @@ Jeden git repozitář, replikovaný na každý stroj, drží všechno, co flow o
   <Fact k="Ledgery">Co už orchestrační smyčka udělala, aby se neopakovala: které pull requesty prošly review a&nbsp;na kterém commitu, které opravy jsou zkontrolované proti každé novější release linii, které tikety už ukázal ranní briefing. Každý stroj píše jen do vlastního souboru a&nbsp;smyčka čte sjednocení, takže ledgery nekonfliktují.</Fact>
 </Facts>
 
-### Konfigurace: profil v&nbsp;chezmoi
+## Konfigurace: profil v&nbsp;chezmoi
 
 <Facts label="Konfigurace">
   <Fact k="Obsah">Nastavení shellu, osobní vrstva flow, nastavení agentů, hooky a&nbsp;osobní skilly, služby, které drží daemony v&nbsp;chodu, a&nbsp;tajemství šifrovaná přes age.</Fact>
@@ -89,7 +89,7 @@ Jeden git repozitář, replikovaný na každý stroj, drží všechno, co flow o
   <Fact k="Nový stroj">Připojí se přes řízený setup skill. Doctor na každém stroji projde zhruba dvacet kontrol (verze, ssh oběma směry, porty, keychain, profil, pluginy), u&nbsp;každého červeného řádku s&nbsp;přesným krokem opravy.</Fact>
 </Facts>
 
-### Když dochází paměť
+## Když dochází paměť
 
 <Facts label="Když dochází paměť">
   <Fact k="Dřív">S&nbsp;výchozím nastavením služby jednou nedostatek paměti zastavil celý daemon agentů se všemi agenty v&nbsp;něm.</Fact>

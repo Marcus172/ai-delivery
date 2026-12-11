@@ -5,6 +5,7 @@ title: "Beyond developers"
 summary: "The developers on this codebase run the full flow daily. Analysts use the shared plugins in their own work, testers and the project manager meet the gates through its outputs, and several of them wrote their own skills."
 ---
 import { Detail, Glance, Note, Point, RoleMatrix, Stat } from "../../../components/chapter";
+import { subPagePath } from "../../../i18n/routes";
 
 export const locale = "en";
 
@@ -29,7 +30,7 @@ export const locale = "en";
 
 The goal was never one fast person. It was each role getting AI into *its own* flow, plus standards that pull along the people who would rather not. So the adoption claim is specific: the developers on this codebase run the full ticket flow daily; analysts use the shared plugins in their own work on the wiki and the tracker; testers and the project manager meet the gates through what the flow hands them; and some of them contribute tools back.
 
-### A marketplace as the distribution channel
+## A marketplace as the distribution channel
 
 <div class="stats">
   <Stat id="marketplace-plugins" locale={locale} />
@@ -38,15 +39,15 @@ The goal was never one fast person. It was each role getting AI into *its own* f
 
 One git repository holds the team's plugins; one command installs, the main branch updates. **Shared plugins** go to everyone: lookups into sibling repositories, operations, the client wiki, copywriting. **Role plugins** are installed only for the role: backend, development with the delivery flow, analysis, testing, project management. Nobody is forced to install another role's conventions. One pattern carries most of the cross-role value: a developer or an analyst asks about the backend, a read-only subagent searches the sibling repository after pulling it, and only a summary with the revision it read comes back into the session, never the source.
 
-### Not tied to one provider
+## Not tied to one provider
 
-The flow is built on Claude Code, and its plugins are distributed through a Claude Code plugin marketplace. Most of the AI work runs on Claude Code Team licences at the 5× usage tier, one for each person on the team. Over time I brought Codex in as well, and models from both providers can be combined within one flow. So the flow does not depend on a provider: the contract, the rules and the skills are plain files in git, and the agent instructions sit in a vendor-neutral file ([chapter 4](#guardrails)). The Claude plugin marketplace is one way to distribute them, not the only one. A team's or a company's AI setup can also be shared through OpenCode or Pi, including local models.
+The flow is built on Claude Code, and its plugins are distributed through a Claude Code plugin marketplace. Most of the AI work runs on Claude Code Team licences at the 5× usage tier, one for each person on the team. Over time I brought Codex in as well, and models from both providers can be combined within one flow. So the flow does not depend on a provider: the contract, the rules and the skills are plain files in git, and the agent instructions sit in a vendor-neutral file (<a href={subPagePath(locale, "ai-delivery", "guardrails")}>chapter 4</a>). The Claude plugin marketplace is one way to distribute them, not the only one. A team's or a company's AI setup can also be shared through OpenCode or Pi, including local models.
 
-### Analysts
+## Analysts
 
 Analysts never touch workspaces, branches or gates; they work on the wiki and the tracker. Their main tool is an **analysis lookup**: for a reported behaviour it finds the functional analysis and the client's solution design, reads the page in the version valid on a given date, and returns a verdict of *bug*, *not a bug*, *change* or *gap*. Questions back to analysts follow a convention: only the gap in the analysis, never the development team's interim decisions. One analyst wrote the analysis plugin: resetting analyses after a release, extending one, adding a notification.
 
-### Testers
+## Testers
 
 End-to-end testing is the testing team's responsibility. What I built is the toolkit they run locally, on the principle **AI proposes, the tester approves**: the output is always a draft pull request, nothing writes to the tracker on its own, and nothing runs on a server.
 
@@ -57,7 +58,7 @@ End-to-end testing is the testing team's responsibility. What I built is the too
 
 The product map has three layers, generated from the routes, recorded from browser walks, and curated branches for rights, validation and data states, with a drift check against the code. Coverage is derived from annotations in the specs, not estimated. A tester starts with one onboarding command that prints a check table, plans from acceptance criteria into Gherkin scenarios mapped to map nodes, and classifies nightly failures against a flake ledger with a quarantine rule. From the developers' flow testers receive a structured note with the environment, the test plan and the regression scope, and a ticket in the ready-for-test state; marking it resolved stays with the tester. A second tester wrote the testing plugin, with a fixed output contract so that different testers converge on the same result.
 
-### Incident triage calibrated on real cases
+## Incident triage calibrated on real cases
 
 <Stat id="incident-triage" locale={locale} />
 

@@ -1,10 +1,10 @@
 ---
-import { getCollection, render } from "astro:content";
+/** AI Delivery hub: what the system is, then one card per chapter (each chapter is its own page), then the way to Wins & cases. */
 import Eyebrow from "../components/Eyebrow.astro";
-import Prose from "../components/Prose.astro";
 import { loadCases } from "../data/cases";
+import { chapterNumber, loadChapters } from "../data/chapters";
 import { csTypo } from "../data/l10n";
-import { AS_OF } from "../data/metrics";
+import { CHAPTER_IDS } from "../content.config";
 import type { Locale } from "../i18n/locales";
 import { localizedPath, subPagePath } from "../i18n/routes";
 import { t, type UiKey } from "../i18n/ui";
@@ -14,24 +14,14 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-
-const entries = (await getCollection("aiDelivery", ({ id }) => id.startsWith(`${locale}/`))).sort(
-  (a, b) => a.data.order - b.data.order,
-);
 const typo = (s: string) => (locale === "cs" ? csTypo(s) : s);
-const chapters = await Promise.all(
-  entries.map(async (entry) => ({
-    ...entry.data,
-    title: typo(entry.data.title),
-    summary: typo(entry.data.summary),
-    Content: (await render(entry)).Content,
-  })),
-);
-const num = (order: number) => String(order).padStart(2, "0");
 const tt = (key: UiKey) => typo(t(locale, key));
+const chapters = await loadChapters(locale);
 const cases = await loadCases(locale);
-// Old anchors from before the cases moved to Wins & cases; links to them are already out there.
+// Anchors from before the chapters got their own pages, and from before the cases moved to Wins & cases;
+// links to them are already out there.
 const moved: Record<string, string> = {
+  ...Object.fromEntries(CHAPTER_IDS.map((id) => [id, subPagePath(locale, "ai-delivery", id)])),
   results: localizedPath(locale, "wins", "results"),
   "case-persona": subPagePath(locale, "wins", "brand-voice"),
   "case-a11y": subPagePath(locale, "wins", "accessibility"),
@@ -40,7 +30,7 @@ const moved: Record<string, string> = {
 ---
 
 <script is:inline define:vars={{ moved }}>
-  // Forward an old chapter anchor to its new page before anything paints.
+  // Forward an old anchor to its new page before anything paints.
   var target = moved[location.hash.slice(1)];
   if (target) location.replace(target);
 </script>
@@ -52,137 +42,51 @@ const moved: Record<string, string> = {
   <p class="as-of">{t(locale, "ai.asOf")}</p>
 </header>
 
-<details class="toc-details" data-toc-details data-toc-bar>
-  <summary>
-    <span class="toc-label">{t(locale, "ai.toc")}</span>
-    <span class="toc-current" data-toc-current></span>
-  </summary>
-  <nav data-toc aria-label={t(locale, "ai.toc")}>
-    <ol>
-      {
-        chapters.map((c) => (
-          <li>
-            <a href={`#${c.id}`}>
-              <span class="n">{num(c.order)}</span>
-              {c.title}
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </nav>
-</details>
-
-<div class="layout">
-  <article class="chapters">
+<nav class="chapters" aria-label={t(locale, "ai.toc")} data-chapter-list>
+  <ol>
     {
       chapters.map((c) => (
-        <>
-        {c.id === "offer" && (
-          <aside class="bridge" aria-labelledby="bridge-title" data-wins-bridge>
-            <Eyebrow>{tt("ai.bridgeEyebrow")}</Eyebrow>
-            <h2 id="bridge-title">{tt("ai.bridgeTitle")}</h2>
-            <p class="summary">{tt("ai.bridgeText")}</p>
-            <ul class="bridge-links">
-              {cases.map((k) => (
-                <li>
-                  <a href={subPagePath(locale, "wins", k.id)}>{k.title}</a>
-                </li>
-              ))}
-            </ul>
-            <a class="bridge-all" href={localizedPath(locale, "wins")}>
-              {tt("ai.bridgeLink")}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+        <li class="card" data-chapter-card={c.id}>
+          <p class="n" aria-hidden="true">{chapterNumber(c.order)}</p>
+          <h2>
+            <a href={subPagePath(locale, "ai-delivery", c.id)}>
+              <span class="sr">{t(locale, "ai.chapter")} {chapterNumber(c.order)}: </span>
+              {c.title}
             </a>
-          </aside>
-        )}
-        <section id={c.id} class="chapter" data-chapter aria-labelledby={`${c.id}-title`}>
-          <Eyebrow>
-            <span data-chapter-number>
-              {t(locale, "ai.chapter")} {num(c.order)}
-            </span>
-          </Eyebrow>
-          <h2 id={`${c.id}-title`}>{c.title}</h2>
+          </h2>
           <p class="summary">{c.summary}</p>
-          <Prose>
-            <c.Content />
-          </Prose>
-        </section>
-        </>
+          <span class="more" aria-hidden="true">
+            {tt("ai.read")}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </li>
       ))
     }
-  </article>
+  </ol>
+</nav>
 
-  <aside class="toc-side">
-    <div class="toc-wrap" data-toc-wrap>
-      <p class="toc-title">{t(locale, "ai.toc")}</p>
-      <nav data-toc aria-label={t(locale, "ai.toc")}>
-        <ol>
-          {
-            chapters.map((c) => (
-              <li>
-                <a href={`#${c.id}`}>
-                  <span class="n">{num(c.order)}</span>
-                  {c.title}
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </nav>
-      <p class="toc-note">{AS_OF[locale]}</p>
-    </div>
-  </aside>
-</div>
-
-<script>
-  // Mark the chapter in view in both TOCs (side list on desktop, bar on mobile). No motion, no scroll
-  // hijacking: links stay plain anchors.
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("nav[data-toc] a"));
-  const sections = Array.from(new Set(links.map((a) => a.getAttribute("href") ?? "")))
-    .map((h) => document.querySelector<HTMLElement>(h))
-    .filter((s): s is HTMLElement => !!s);
-  const bar = document.querySelector<HTMLDetailsElement>("[data-toc-bar]");
-  const current = bar?.querySelector<HTMLElement>("[data-toc-current]");
-  const root = document.documentElement;
-  // The chapter bar is sticky under the mobile rail; its height keeps anchors from landing under it. The rail's
-  // own height (--rail-h) is measured by Rail.astro and already reserved by the page-wide scroll-padding-top.
-  const measure = () => {
-    const narrow = matchMedia("(max-width: 899px)").matches;
-    root.style.setProperty("--bar-h", `${narrow && bar ? bar.querySelector("summary")!.offsetHeight : 0}px`);
-  };
-  measure();
-  addEventListener("resize", measure);
-  for (const a of links) a.addEventListener("click", () => bar?.removeAttribute("open"));
-  if (links.length && "IntersectionObserver" in window) {
-    const visible = new Set<string>();
-    const mark = () => {
-      const section = sections.find((s) => visible.has(s.id));
-      for (const a of links) {
-        if (section && a.getAttribute("href") === `#${section.id}`) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      }
-      if (current) {
-        const n = section?.querySelector("[data-chapter-number]")?.textContent?.match(/\d+/)?.[0];
-        const h = section?.querySelector("h2")?.textContent?.trim();
-        current.textContent = section && h ? `· ${n} ${h}` : "";
-      }
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target.id);
-          else visible.delete(e.target.id);
-        }
-        mark();
-      },
-      { rootMargin: "-20% 0px -60% 0px" },
-    );
-    for (const s of sections) io.observe(s);
-  }
-</script>
+<aside class="bridge" aria-labelledby="bridge-title" data-wins-bridge>
+  <Eyebrow>{tt("ai.bridgeEyebrow")}</Eyebrow>
+  <h2 id="bridge-title">{tt("ai.bridgeTitle")}</h2>
+  <p class="text">{tt("ai.bridgeText")}</p>
+  <ul class="bridge-links">
+    {
+      cases.map((k) => (
+        <li>
+          <a href={subPagePath(locale, "wins", k.id)}>{k.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <a class="bridge-all" href={localizedPath(locale, "wins")}>
+    {tt("ai.bridgeLink")}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </a>
+</aside>
 
 <style>
   .head {
@@ -202,141 +106,84 @@ const moved: Record<string, string> = {
     color: var(--mute);
   }
 
-  /* ---------- TOC ---------- */
-  nav[data-toc] ol {
+  /* ---------- chapter cards: the whole card is the link's hit area ---------- */
+  .chapters ol {
     list-style: none;
-    margin: 0;
+    margin: 3rem 0 0;
     padding: 0;
-  }
-  nav[data-toc] li + li {
-    margin-top: 2px;
-  }
-  nav[data-toc] a {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.5rem;
-    align-items: baseline;
-    padding: 0.4375rem 0.625rem 0.4375rem 0.5rem;
-    border-radius: 0.5rem;
-    text-decoration: none;
-    font-size: 0.875rem;
-    color: var(--mute);
-    border-left: 2px solid transparent;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
   }
-  nav[data-toc] a:hover {
-    color: var(--ink);
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem 1.5rem 1.25rem;
     background: var(--tint);
+    border-top: 2px solid var(--acc);
+    border-radius: 0 0 1rem 1rem;
+    min-width: 0;
   }
-  nav[data-toc] a[aria-current="true"] {
-    color: var(--ink);
-    font-weight: 600;
-    border-left-color: var(--acc);
-    border-radius: 0 0.5rem 0.5rem 0;
+  .card:hover {
+    outline: 1px solid var(--line);
   }
-  nav[data-toc] .n {
-    font-size: 0.75rem;
+  .card:focus-within {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .n {
+    font-size: 0.875rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: var(--acc-text);
   }
-  .toc-details {
-    margin-top: 1.25rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 0.75rem;
+  .card h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    max-width: 22ch;
   }
-  .toc-details summary {
-    cursor: pointer;
-    list-style: none;
-    padding: 0.875rem 0;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
+  :lang(cs) .card h2 {
+    line-height: 1.06;
   }
-  .toc-label {
-    flex: none;
+  .card h2 a {
+    color: inherit;
+    text-decoration: none;
   }
-  .toc-current {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 500;
-    color: var(--mute);
-  }
-  .toc-details summary::-webkit-details-marker {
-    display: none;
-  }
-  .toc-details summary::before {
+  .card h2 a::after {
     content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
-    transform: rotate(-45deg);
-    transition: transform 0.15s ease;
-    flex: none;
-    margin-left: 2px;
+    position: absolute;
+    inset: 0;
   }
-  .toc-details[open] summary::before {
-    transform: rotate(45deg);
-  }
-  .toc-side {
-    display: none;
-  }
-  .toc-wrap {
-    position: sticky;
-    top: 1.75rem;
-    padding-top: 0.5rem;
-  }
-  .toc-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--mute);
-    margin: 0 0 0.625rem 0.5rem;
-  }
-  .toc-note {
-    margin: 1.125rem 0 0 0.5rem;
-    font-size: 0.75rem;
-    color: var(--mute);
-  }
-
-  /* ---------- layout ---------- */
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .chapters {
-    min-width: 0;
-  }
-  .chapter {
-    padding-block: 4rem;
-    border-top: 1px solid var(--line);
-    scroll-margin-top: calc(var(--bar-h, 0px) + 1rem);
-  }
-  .chapter:first-child {
-    border-top: 0;
-    padding-top: 2.5rem;
-  }
-  .chapter h2 {
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
-    max-width: 18ch;
+  .card h2 a:focus-visible {
+    outline: none;
   }
   .summary {
-    margin-top: 1.125rem;
-    font-size: 1.125rem;
     color: var(--mute);
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
-  /* AI Delivery explains how the system works: figures stand without the measured badge and period
-     (those live on Wins & cases). Only the estimate keeps its badge, so it never reads as measured. */
-  .chapters :global(.stat[data-kind="measured"] > small),
-  .chapters :global(.stat > .period) {
-    display: none;
+  .more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--acc-text);
   }
-
+  .more svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform 0.2s ease;
+  }
+  .card:hover .more svg {
+    transform: translateX(0.25rem);
+  }
   /* ---------- bridge to Wins & cases ---------- */
   .bridge {
-    margin-block: 1rem 0;
+    margin-top: 4rem;
     padding: 2rem 2rem 1.75rem;
     background: var(--tint);
     border-top: 2px solid var(--acc);
@@ -345,6 +192,11 @@ const moved: Record<string, string> = {
   .bridge h2 {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     max-width: 20ch;
+  }
+  .text {
+    margin-top: 1.125rem;
+    font-size: 1.125rem;
+    color: var(--mute);
   }
   .bridge-links {
     margin: 1.5rem 0 0;
@@ -372,52 +224,22 @@ const moved: Record<string, string> = {
     transform: translateX(0.25rem);
     color: var(--acc);
   }
-  .bridge + .chapter {
-    border-top: 0;
-  }
-
-  @media (min-width: 1100px) {
-    .toc-details {
-      display: none;
-    }
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 14.5rem;
-      gap: 3.5rem;
-    }
-    .toc-side {
-      display: block;
-    }
-  }
   @media (max-width: 899px) {
     .head {
       padding-bottom: 2rem;
     }
-    .chapter {
-      padding-block: 2.75rem;
+    .chapters ol {
+      margin-top: 2rem;
     }
-    .chapter:first-child {
-      padding-top: 1.75rem;
+    .bridge {
+      margin-top: 3rem;
+      padding: 1.5rem 1.25rem;
     }
-    /* Chapter bar: stays under the sticky rail (z-index 5) while reading. */
-    .toc-details {
-      position: sticky;
-      top: var(--rail-h, 3.25rem);
-      z-index: 4;
-      margin-top: 0;
-      padding-bottom: 0;
-      background: var(--bg);
-    }
-    .toc-details summary {
-      padding-block: 0.75rem;
-    }
-    .toc-details summary:focus-visible {
-      outline: 2px solid var(--acc);
-      outline-offset: -2px;
-    }
-    .toc-details nav {
-      max-height: calc(100dvh - var(--rail-h, 3.25rem) - var(--bar-h, 3rem) - 1rem);
-      overflow-y: auto;
-      padding-bottom: 0.75rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more svg,
+    .bridge-all svg {
+      transition: none;
     }
   }
 </style>

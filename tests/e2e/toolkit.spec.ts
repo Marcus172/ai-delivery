@@ -33,7 +33,7 @@ for (const locale of LOCALES) {
       const prefix = locale === "cs" ? "/ai-delivery/cs/" : "/ai-delivery/";
       await page.goto(URL[locale]);
       await expect(page.locator(`nav.rail a[href="${prefix}toolkit/"]`)).toHaveAttribute("aria-current", "page");
-      await page.goto(locale === "cs" ? "cs/ai-delivery/" : "ai-delivery/");
+      await page.goto(locale === "cs" ? "cs/ai-delivery/tooling/" : "ai-delivery/tooling/");
       await expect(page.locator(`[data-diagram="tool-layers"] a[href="${prefix}toolkit/"]`)).toHaveCount(1);
     });
   });

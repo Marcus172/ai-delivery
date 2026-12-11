@@ -27,7 +27,7 @@ export const locale = "cs";
 
 <Detail locale={locale}>
 
-### Mapy rozhodnutí
+## Mapy rozhodnutí
 
 Práce, která se nevejde do jedné session, dostane **mapu** (skill Wayfinder z&nbsp;open-source sady): destinaci, stálé poznámky a&nbsp;glosář, dosavadní rozhodnutí, co ještě není určené a&nbsp;co je mimo rozsah. Pod mapou leží rozhodovací tikety, jeden na každou otevřenou otázku, uzavírané jeden po druhém, obvykle v&nbsp;session, kde mě agent vyslýchá místo toho, aby kódoval. Pravidlo zní *plánuj, nedělej*: mapa produkuje rozhodnutí, ne kód. Tracker je obyčejný markdown v&nbsp;git replice stavu, takže mapa cestuje mezi stroji a&nbsp;glosář drží agenty i&nbsp;lidi na stejných slovech.
 
@@ -39,7 +39,7 @@ Práce, která se nevejde do jedné session, dostane **mapu** (skill Wayfinder z
   <p>Každý další widget je vlastní mapa, která se na mapu layoutu jen odkazuje. Mapa layoutu se znovu neotevírá.</p>
 </div>
 
-### Vizuální plány a&nbsp;recapy, plně lokálně
+## Vizuální plány a&nbsp;recapy, plně lokálně
 
 Specifikace se reviduje jako interaktivní **vizuální plán** (Agent-Native): diagramy, mapy souborů, anotovaný kód, otevřené otázky, někdy klikací prototyp. **Recap** dělá totéž pro hotovou změnu, pro reviewera nebo testera. Člověk odpovídá a&nbsp;komentuje přímo v&nbsp;plánu; agent si zpětnou vazbu přečte. Je to formální formát specifikace ve flow, ne markdown soubor. Samotný nástroj na plány je volba, ne součást kontraktu: populární alternativou je [HumanLayer](https://www.humanlayer.dev/), sdílený workspace, kde jsou návrhy a&nbsp;plány verzované artefakty, do kterých lidé i&nbsp;agenti komentují přímo v&nbsp;textu. Mohl by zaujmout totéž místo za stejným krokem review, a&nbsp;přesně k&nbsp;tomu modulární kontrakt flow slouží.
 

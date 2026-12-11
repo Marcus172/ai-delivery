@@ -81,7 +81,7 @@ for (const locale of LOCALES) {
       await expect(results.locator(".stat[data-kind=estimate]")).toHaveCount(1);
       await expect(estimate.locator(".stat[data-kind=estimate]")).toContainText(/5\s?[–-]\s?10\s?×/);
       await expect(estimate.locator(".stat[data-kind=estimate] small")).toHaveText(t(locale, "badge.estimate"));
-      await expect(estimate.locator(`a[href="${PREFIX[locale]}ai-delivery/#principle"]`)).toHaveCount(1);
+      await expect(estimate.locator(`a[href="${PREFIX[locale]}ai-delivery/principle/"]`)).toHaveCount(1);
     });
 
     test("the case cards in order, each linking to its case page, with labelled highlights", async ({ page }) => {
@@ -124,7 +124,7 @@ for (const locale of LOCALES) {
       await page.goto(`${PREFIX[locale]}wins/along-the-way/`);
       const prev = page.locator('nav.pager a[rel="prev"]');
       await expect(prev).toHaveAttribute("href", `${PREFIX[locale]}wins/${CASES[CASES.length - 1]}/`);
-      await expect(page.locator(`nav.pager a[href="${PREFIX[locale]}ai-delivery/#offer"]`)).toHaveCount(1);
+      await expect(page.locator(`nav.pager a[href="${PREFIX[locale]}ai-delivery/offer/"]`)).toHaveCount(1);
     });
 
     test("a click anywhere on a case card opens the case", async ({ page }) => {

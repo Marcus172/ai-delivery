@@ -30,7 +30,7 @@ const OFFER_ICONS: Record<string, string> = {
             aria-hidden="true"
             set:html={OFFER_ICONS[card.id]}
           />
-          <h3>{card.title[locale]}</h3>
+          <h2>{card.title[locale]}</h2>
           <p>{card.body[locale]}</p>
         </li>
       ))
@@ -61,8 +61,15 @@ const OFFER_ICONS: Record<string, string> = {
     height: 2.25rem;
     color: var(--acc);
   }
-  .card h3 {
+  /* The cards are the offer chapter's sections, so h2; they read as card titles, not display headings. */
+  .card h2 {
     margin: 1.125rem 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variation-settings: normal;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
   .card p {
     color: var(--mute);

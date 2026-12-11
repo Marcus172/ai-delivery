@@ -84,7 +84,7 @@ const lastCase = (await loadCases(locale)).at(-1);
 <Pager
   label={tt("atw.eyebrow")}
   prev={lastCase && { href: subPagePath(locale, "wins", lastCase.id), k: tt("wins.prev"), v: lastCase.title, rel: "prev" }}
-  next={{ href: localizedPath(locale, "ai-delivery", "offer"), k: tt("wins.offerEyebrow"), v: tt("wins.offerLink") }}
+  next={{ href: subPagePath(locale, "ai-delivery", "offer"), k: tt("wins.offerEyebrow"), v: tt("wins.offerLink") }}
 />
 </div>
 

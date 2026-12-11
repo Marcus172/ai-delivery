@@ -9,7 +9,9 @@ import { t } from "../../src/i18n/ui";
 const URL: Record<Locale, string> = { en: "ai-delivery/", cs: "cs/ai-delivery/" };
 /** Absolute path prefix of a locale's pages. */
 const PREFIX: Record<Locale, string> = { en: "/ai-delivery/", cs: "/ai-delivery/cs/" };
-const CHAPTERS = ["principle", "flow", "tooling", "guardrails", "enablement", "planning", "offer"];
+/** The first chapter is the hub's introduction; these are the chapter pages, numbered 01–06. */
+const INTRO = "principle";
+const CHAPTERS = ["flow", "tooling", "guardrails", "enablement", "planning", "offer"];
 /** Anchors that moved to Wins & cases, and where they land now (relative to the locale root). */
 const MOVED: Record<string, string> = {
   results: "wins/#results",
@@ -36,23 +38,47 @@ for (const locale of LOCALES) {
   const chapterPath = (id: string) => `${PREFIX[locale]}ai-delivery/${id}/`;
 
   test.describe(`ai-delivery hub (${locale})`, () => {
-    test("has one h1 and one card per chapter, in order, each linking to the chapter's page", async ({ page }) => {
+    test("opens with the introduction: the first chapter in full, its diagram and the one estimate", async ({ page }) => {
+      await page.goto(hub);
+      const intro = page.locator(`section#${INTRO}[data-intro]`);
+      await expect(intro).toHaveCount(1);
+      await expect(intro.locator("h2")).toHaveCount(1);
+      await expect(intro.locator("[data-glance]")).toHaveCount(1);
+      await expect(intro.locator("[data-diagram=flow-band]")).toHaveCount(1);
+      const estimates = intro.locator(".stat[data-kind=estimate]");
+      await expect(estimates).toHaveCount(1);
+      await expect(estimates).toContainText("5–10×");
+      await expect(estimates.locator("small")).toHaveText(estimate);
+      const measured = page.locator("main .stat[data-kind=measured]");
+      for (let i = 0; i < (await measured.count()); i++) await expect(measured.nth(i).locator("small")).toBeHidden();
+      // The introduction comes before the links to the chapter pages.
+      const before = await page.evaluate(() => {
+        const a = document.querySelector("[data-intro]");
+        const b = document.querySelector("[data-chapter-list]");
+        return !!a && !!b && !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      });
+      expect(before).toBe(true);
+    });
+
+    test("has one h1 and one card per chapter page, in order, each linking to the chapter's page", async ({ page }) => {
       await page.goto(hub);
       await expect(page.locator("main h1")).toHaveCount(1);
       const cards = page.locator("[data-chapter-list] [data-chapter-card]");
       expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute("data-chapter-card")))).toEqual(CHAPTERS);
       for (const [i, id] of CHAPTERS.entries()) {
         const card = cards.nth(i);
-        await expect(card.locator("h2 a")).toHaveAttribute("href", chapterPath(id));
+        await expect(card.locator("h3 a")).toHaveAttribute("href", chapterPath(id));
         await expect(card.locator(".n")).toHaveText(String(i + 1).padStart(2, "0"));
       }
-      // The chapters are pages now: the hub has no long read and no chapter sections left.
-      await expect(page.locator("main section[data-chapter], main [data-detail]")).toHaveCount(0);
+      await expect(page.locator("[data-chapter-list] > h2")).toHaveCount(1);
+      // The chapters are pages now: no chapter section is left on the hub, and no card for the introduction.
+      await expect(page.locator("main section[data-chapter]")).toHaveCount(0);
+      await expect(page.locator(`[data-chapter-card="${INTRO}"]`)).toHaveCount(0);
     });
 
     test("a card opens its chapter", async ({ page }) => {
       await page.goto(hub);
-      await page.locator('[data-chapter-card="guardrails"] h2 a').click();
+      await page.locator('[data-chapter-card="guardrails"] h3 a').click();
       await expect(page).toHaveURL(new RegExp(`${esc(chapterPath("guardrails"))}$`));
     });
 
@@ -67,6 +93,12 @@ for (const locale of LOCALES) {
       const links = await page.locator("[data-wins-bridge] a").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
       const p = PREFIX[locale];
       expect(links).toEqual([`${p}wins/brand-voice/`, `${p}wins/accessibility/`, `${p}wins/tailwind/`, `${p}wins/stack/`, `${p}wins/security/`, `${p}wins/`]);
+    });
+
+    test(`old anchor #${INTRO} stays on the hub, at the introduction`, async ({ page }) => {
+      await page.goto(`${hub}#${INTRO}`);
+      await expect(page).toHaveURL(new RegExp(`${esc(`${PREFIX[locale]}ai-delivery/#${INTRO}`)}$`));
+      await expect(page.locator(`section#${INTRO}`)).toBeInViewport();
     });
 
     for (const id of CHAPTERS) {
@@ -96,13 +128,12 @@ for (const locale of LOCALES) {
       }
     });
 
-    test("the pager walks the chapters in order and ends at Wins & cases", async ({ page }) => {
+    test("the pager walks the chapters in order, from the introduction to Wins & cases", async ({ page }) => {
       for (const [i, id] of CHAPTERS.entries()) {
         await page.goto(chapterUrl(id));
         const prev = page.locator("nav.pager a.prev");
         const next = page.locator("nav.pager a.next");
-        if (i === 0) await expect(prev, id).toHaveCount(0);
-        else await expect(prev, id).toHaveAttribute("href", chapterPath(CHAPTERS[i - 1]));
+        await expect(prev, id).toHaveAttribute("href", i === 0 ? `${PREFIX[locale]}ai-delivery/#${INTRO}` : chapterPath(CHAPTERS[i - 1]));
         await expect(next, id).toHaveAttribute("href", i < CHAPTERS.length - 1 ? chapterPath(CHAPTERS[i + 1]) : `${PREFIX[locale]}wins/`);
       }
     });
@@ -121,7 +152,7 @@ for (const locale of LOCALES) {
       }
     });
 
-    test("figures show no measured badge or period; 5–10× is the one estimate, in chapter 1, and keeps its badge", async ({ page }) => {
+    test("figures show no measured badge or period; the estimate lives only in the introduction", async ({ page }) => {
       let total = 0;
       for (const id of CHAPTERS) {
         await page.goto(chapterUrl(id));
@@ -131,17 +162,9 @@ for (const locale of LOCALES) {
           await expect(measured.nth(i).locator("small"), id).toBeHidden();
           if (await measured.nth(i).locator(".period").count()) await expect(measured.nth(i).locator(".period"), id).toBeHidden();
         }
-        const estimates = page.locator("main .stat[data-kind=estimate]");
-        if (id !== "principle") {
-          await expect(estimates, id).toHaveCount(0);
-          continue;
-        }
-        await expect(estimates).toHaveCount(1);
-        await expect(estimates).toContainText("5–10×");
-        await expect(estimates.locator("small")).toBeVisible();
-        await expect(estimates.locator("small")).toHaveText(estimate);
+        await expect(page.locator("main .stat[data-kind=estimate]"), id).toHaveCount(0);
       }
-      expect(total).toBeGreaterThanOrEqual(6);
+      expect(total).toBeGreaterThanOrEqual(5);
     });
 
     test("diagrams are accessible images with localized titles; wide ones scroll in their own box", async ({ page }) => {

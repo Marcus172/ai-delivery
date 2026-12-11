@@ -81,7 +81,7 @@ for (const locale of LOCALES) {
       await expect(results.locator(".stat[data-kind=estimate]")).toHaveCount(1);
       await expect(estimate.locator(".stat[data-kind=estimate]")).toContainText(/5\s?[–-]\s?10\s?×/);
       await expect(estimate.locator(".stat[data-kind=estimate] small")).toHaveText(t(locale, "badge.estimate"));
-      await expect(estimate.locator(`a[href="${PREFIX[locale]}ai-delivery/principle/"]`)).toHaveCount(1);
+      await expect(estimate.locator(`a[href="${PREFIX[locale]}ai-delivery/#principle"]`)).toHaveCount(1);
     });
 
     test("the case cards in order, each linking to its case page, with labelled highlights", async ({ page }) => {

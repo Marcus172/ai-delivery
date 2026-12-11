@@ -1,11 +1,11 @@
 ---
-/** One AI Delivery chapter on its own page: back to the chapter list, the chapter, then the previous and next chapter. */
+/** One AI Delivery chapter on its own page: back to the hub, the chapter, then the previous and next chapter (the first one leads back to the introduction). */
 import { render } from "astro:content";
 import Eyebrow from "../components/Eyebrow.astro";
 import Pager from "../components/Pager.astro";
 import Prose from "../components/Prose.astro";
-import type { ChapterId } from "../content.config";
-import { chapterNumber, loadChapters } from "../data/chapters";
+import { INTRO_ID, type PageChapterId } from "../content.config";
+import { loadAiDelivery } from "../data/chapters";
 import { csTypo } from "../data/l10n";
 import type { Locale } from "../i18n/locales";
 import { localizedPath, subPagePath } from "../i18n/routes";
@@ -13,13 +13,13 @@ import { t, type UiKey } from "../i18n/ui";
 
 interface Props {
   locale: Locale;
-  id: ChapterId;
+  id: PageChapterId;
 }
 
 const { locale, id } = Astro.props;
 const tt = (key: UiKey) => (locale === "cs" ? csTypo(t(locale, key)) : t(locale, key));
 
-const chapters = await loadChapters(locale);
+const { intro, pages: chapters } = await loadAiDelivery(locale);
 const index = chapters.findIndex((c) => c.id === id);
 const c = chapters[index];
 if (!c) throw new Error(`chapter ${locale}/${id} is missing`);
@@ -38,7 +38,7 @@ const hubHref = localizedPath(locale, "ai-delivery");
     {tt("ai.back")}
   </a>
   <Eyebrow>
-    <span data-chapter-number>{t(locale, "ai.chapter")} {chapterNumber(c.order)}</span>
+    <span data-chapter-number>{t(locale, "ai.chapter")} {c.number}</span>
   </Eyebrow>
   <h1>{c.title}</h1>
   <p class="lead">{c.summary}</p>
@@ -52,7 +52,11 @@ const hubHref = localizedPath(locale, "ai-delivery");
 
 <Pager
   label={tt("ai.toc")}
-  prev={prev && { href: subPagePath(locale, "ai-delivery", prev.id), k: tt("ai.prev"), v: prev.title, rel: "prev" }}
+  prev={
+    prev
+      ? { href: subPagePath(locale, "ai-delivery", prev.id), k: tt("ai.prev"), v: prev.title, rel: "prev" }
+      : { href: localizedPath(locale, "ai-delivery", INTRO_ID), k: tt("ai.intro"), v: intro.title }
+  }
   next={
     next
       ? { href: subPagePath(locale, "ai-delivery", next.id), k: tt("ai.next"), v: next.title, rel: "next" }

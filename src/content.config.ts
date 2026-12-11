@@ -6,13 +6,21 @@ export const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "enabl
 
 export type ChapterId = (typeof CHAPTER_IDS)[number];
 
+/** The first chapter is the introduction on the AI Delivery hub; every other chapter is a page under it. */
+export const INTRO_ID = "principle" satisfies ChapterId;
+
+export type PageChapterId = Exclude<ChapterId, typeof INTRO_ID>;
+
+export const PAGE_CHAPTER_IDS = CHAPTER_IDS.filter((id): id is PageChapterId => id !== INTRO_ID);
+
 /** Case subpages under Wins & cases, in reading order. The id is the URL segment in both locales. */
 export const CASE_IDS = ["brand-voice", "accessibility", "tailwind", "stack", "security"] as const;
 
 export type CaseId = (typeof CASE_IDS)[number];
 
 /**
- * AI Delivery chapters, one MDX file per locale and chapter, each its own page under AI Delivery. Entry id =
+ * AI Delivery chapters, one MDX file per locale and chapter: the first is the hub's introduction, the rest are
+ * pages under AI Delivery. Entry id =
  * `<locale>/<NN>-<chapter id>`; the chapter id in frontmatter is the URL segment in both locales.
  */
 const aiDelivery = defineCollection({

@@ -359,7 +359,7 @@ test.describe("anchors clear the sticky mobile rail", () => {
 test("lead paragraphs keep a readable measure", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   // Measured in characters of the paragraph's own font, not in pixels: CI fonts render wider than a Mac's.
-  for (const path of ["", "journey/", "wins/", "ai-delivery/", "ai-delivery/principle/", "cs/journey/"]) {
+  for (const path of ["", "journey/", "wins/", "ai-delivery/", "ai-delivery/flow/", "cs/journey/"]) {
     await page.goto(`${BASE}${path}`);
     const measures = await page.locator(".lead").evaluateAll((els) =>
       els.map((el) => {

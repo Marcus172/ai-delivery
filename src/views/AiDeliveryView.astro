@@ -1,10 +1,12 @@
 ---
-/** AI Delivery hub: what the system is, then one card per chapter (each chapter is its own page), then the way to Wins & cases. */
+/** AI Delivery hub: the introduction (the first chapter, in full), then one card per chapter page, then the way to Wins & cases. */
+import { render } from "astro:content";
 import Eyebrow from "../components/Eyebrow.astro";
+import Prose from "../components/Prose.astro";
 import { loadCases } from "../data/cases";
-import { chapterNumber, loadChapters } from "../data/chapters";
+import { loadAiDelivery } from "../data/chapters";
 import { csTypo } from "../data/l10n";
-import { CHAPTER_IDS } from "../content.config";
+import { PAGE_CHAPTER_IDS } from "../content.config";
 import type { Locale } from "../i18n/locales";
 import { localizedPath, subPagePath } from "../i18n/routes";
 import { t, type UiKey } from "../i18n/ui";
@@ -16,12 +18,13 @@ interface Props {
 const { locale } = Astro.props;
 const typo = (s: string) => (locale === "cs" ? csTypo(s) : s);
 const tt = (key: UiKey) => typo(t(locale, key));
-const chapters = await loadChapters(locale);
+const { intro, pages: chapters } = await loadAiDelivery(locale);
+const { Content: Intro } = await render(intro.entry);
 const cases = await loadCases(locale);
 // Anchors from before the chapters got their own pages, and from before the cases moved to Wins & cases;
 // links to them are already out there.
 const moved: Record<string, string> = {
-  ...Object.fromEntries(CHAPTER_IDS.map((id) => [id, subPagePath(locale, "ai-delivery", id)])),
+  ...Object.fromEntries(PAGE_CHAPTER_IDS.map((id) => [id, subPagePath(locale, "ai-delivery", id)])),
   results: localizedPath(locale, "wins", "results"),
   "case-persona": subPagePath(locale, "wins", "brand-voice"),
   "case-a11y": subPagePath(locale, "wins", "accessibility"),
@@ -42,18 +45,27 @@ const moved: Record<string, string> = {
   <p class="as-of">{t(locale, "ai.asOf")}</p>
 </header>
 
-<nav class="chapters" aria-label={t(locale, "ai.toc")} data-chapter-list>
+<section id={intro.id} class="intro" aria-labelledby={`${intro.id}-title`} data-intro>
+  <h2 id={`${intro.id}-title`}>{intro.title}</h2>
+  <p class="summary">{intro.summary}</p>
+  <Prose>
+    <Intro />
+  </Prose>
+</section>
+
+<nav class="chapters" aria-labelledby="chapters-title" data-chapter-list>
+  <h2 id="chapters-title">{tt("ai.more")}</h2>
   <ol>
     {
       chapters.map((c) => (
         <li class="card" data-chapter-card={c.id}>
-          <p class="n" aria-hidden="true">{chapterNumber(c.order)}</p>
-          <h2>
+          <p class="n" aria-hidden="true">{c.number}</p>
+          <h3>
             <a href={subPagePath(locale, "ai-delivery", c.id)}>
-              <span class="sr">{t(locale, "ai.chapter")} {chapterNumber(c.order)}: </span>
+              <span class="sr">{t(locale, "ai.chapter")} {c.number}: </span>
               {c.title}
             </a>
-          </h2>
+          </h3>
           <p class="summary">{c.summary}</p>
           <span class="more" aria-hidden="true">
             {tt("ai.read")}
@@ -106,10 +118,42 @@ const moved: Record<string, string> = {
     color: var(--mute);
   }
 
+  /* ---------- introduction: the first chapter, in full ---------- */
+  /* The same reading column as a chapter page, so its diagram and text keep their designed width. */
+  .intro {
+    max-width: 54rem;
+    padding-block: 3rem 1rem;
+    scroll-margin-top: 1rem;
+  }
+  .intro h2 {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    max-width: 18ch;
+  }
+  .intro .summary {
+    margin-top: 1.125rem;
+    font-size: 1.125rem;
+    color: var(--mute);
+  }
+  /* AI Delivery explains how the system works: figures stand without the measured badge and period
+     (those live on Wins & cases). Only the estimate keeps its badge, so it never reads as measured. */
+  .intro :global(.stat[data-kind="measured"] > small),
+  .intro :global(.stat > .period) {
+    display: none;
+  }
+
   /* ---------- chapter cards: the whole card is the link's hit area ---------- */
+  .chapters {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .chapters > h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    max-width: 22ch;
+  }
   .chapters ol {
     list-style: none;
-    margin: 3rem 0 0;
+    margin: 2rem 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
@@ -139,23 +183,30 @@ const moved: Record<string, string> = {
     font-variant-numeric: tabular-nums;
     color: var(--acc-text);
   }
-  .card h2 {
+  /* Card titles are h3 under "More detail" but read as the chapters' display titles. */
+  .card h3 {
     font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 800;
+    font-variation-settings: "wdth" 75;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    text-wrap: balance;
     max-width: 22ch;
   }
-  :lang(cs) .card h2 {
+  :lang(cs) .card h3 {
     line-height: 1.06;
   }
-  .card h2 a {
+  .card h3 a {
     color: inherit;
     text-decoration: none;
   }
-  .card h2 a::after {
+  .card h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
   }
-  .card h2 a:focus-visible {
+  .card h3 a:focus-visible {
     outline: none;
   }
   .summary {
@@ -228,8 +279,12 @@ const moved: Record<string, string> = {
     .head {
       padding-bottom: 2rem;
     }
-    .chapters ol {
+    .intro {
+      padding-top: 2rem;
+    }
+    .chapters {
       margin-top: 2rem;
+      padding-top: 2rem;
     }
     .bridge {
       margin-top: 3rem;

@@ -1,15 +1,15 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { CHAPTER_IDS, type ChapterId } from "../../../content.config";
-import { loadChapters } from "../../../data/chapters";
+import { PAGE_CHAPTER_IDS, type PageChapterId } from "../../../content.config";
+import { loadAiDelivery } from "../../../data/chapters";
 import Base from "../../../layouts/Base.astro";
 import ChapterView from "../../../views/ChapterView.astro";
 
-export const getStaticPaths = (() => CHAPTER_IDS.map((id) => ({ params: { chapter: id } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => PAGE_CHAPTER_IDS.map((id) => ({ params: { chapter: id } }))) satisfies GetStaticPaths;
 
 const locale = "cs";
-const id = Astro.params.chapter as ChapterId;
-const c = (await loadChapters(locale)).find((x) => x.id === id);
+const id = Astro.params.chapter as PageChapterId;
+const c = (await loadAiDelivery(locale)).pages.find((x) => x.id === id);
 ---
 
 <Base locale={locale} page="ai-delivery" sub={id} title={c?.title ?? id} description={c?.summary ?? ""}>

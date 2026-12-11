@@ -3,7 +3,7 @@ title: "Výsledky a co dalšího se změnilo"
 summary: "Šest měsíců před flow proti pěti měsícům po něm, z trackeru a z pull requestů téhož produktu, bez přechodového měsíce."
 ---
 import { Caveat, ResultsGrid, Stat } from "../../components/chapter";
-import { subPagePath } from "../../i18n/routes";
+import { localizedPath } from "../../i18n/routes";
 
 export const locale = "cs";
 
@@ -31,5 +31,5 @@ Co se mezi obdobími změnilo kromě flow a&nbsp;nakolik čísla drží:
 
 <div class="estimate" data-estimate>
   <Stat id="five-to-ten-x" locale={locale} />
-  <p>Měřená čísla výše jsou týmová, s&nbsp;menším týmem a&nbsp;stejným měsíčním objemem tiketů; tohle je jen moje. Když se ta dvě neshodnou, věřte měřeným. Odkud odhad pochází, popisuje <a href={subPagePath(locale, "ai-delivery", "principle")}>první kapitola</a> AI Delivery.</p>
+  <p>Měřená čísla výše jsou týmová, s&nbsp;menším týmem a&nbsp;stejným měsíčním objemem tiketů; tohle je jen moje. Když se ta dvě neshodnou, věřte měřeným. Odkud odhad pochází, popisuje <a href={localizedPath(locale, "ai-delivery", "principle")}>úvod</a> AI Delivery.</p>
 </div>

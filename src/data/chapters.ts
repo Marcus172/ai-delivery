@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import type { ChapterId } from "../content.config";
+import { INTRO_ID, type ChapterId, type PageChapterId } from "../content.config";
 import type { Locale } from "../i18n/locales";
 import { csTypo } from "./l10n";
 
@@ -20,6 +20,17 @@ export async function loadChapters(locale: Locale) {
   }));
 }
 
-export type LoadedChapter = Awaited<ReturnType<typeof loadChapters>>[number];
+/**
+ * The hub's introduction and the chapters that are pages, numbered from 01 in reading order (the
+ * introduction is not a numbered chapter).
+ */
+export async function loadAiDelivery(locale: Locale) {
+  const all = await loadChapters(locale);
+  const intro = all.find((c) => c.id === INTRO_ID);
+  if (!intro) throw new Error(`${locale}: the AI Delivery introduction is missing`);
+  const pages = all
+    .filter((c) => c.id !== INTRO_ID)
+    .map((c, i) => ({ ...c, id: c.id as PageChapterId, number: String(i + 1).padStart(2, "0") }));
 
-export const chapterNumber = (order: number) => String(order).padStart(2, "0");
+  return { intro, pages };
+}

@@ -98,7 +98,7 @@ For the reader who gives it a minute. Content:
 
 The AI Delivery page is a hub: the claim, then the first chapter (the principle) in full as the introduction, then
 one card per further chapter (number, title, summary) and the way to Wins & cases. Each further chapter is its own
-page at `/ai-delivery/<chapter id>/`, numbered 01–06, with the hub as the way back and the previous and next chapter
+page at `/ai-delivery/<chapter id>/`, numbered 01–07, with the hub as the way back and the previous and next chapter
 at the end (the first one leads back to the introduction); old `#<chapter id>` anchors on the hub forward to the
 chapter's page, and `#principle` lands on the introduction. Two levels only: a method
 that belongs to a chapter is a section of that chapter, not a page under it. Every number labeled **measured** (with source type and period) or **estimate**. Every chapter has at least one diagram or visualization.

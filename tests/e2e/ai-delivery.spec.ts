@@ -9,9 +9,9 @@ import { t } from "../../src/i18n/ui";
 const URL: Record<Locale, string> = { en: "ai-delivery/", cs: "cs/ai-delivery/" };
 /** Absolute path prefix of a locale's pages. */
 const PREFIX: Record<Locale, string> = { en: "/ai-delivery/", cs: "/ai-delivery/cs/" };
-/** The first chapter is the hub's introduction; these are the chapter pages, numbered 01–06. */
+/** The first chapter is the hub's introduction; these are the chapter pages, numbered 01–07. */
 const INTRO = "principle";
-const CHAPTERS = ["flow", "tooling", "guardrails", "enablement", "planning", "offer"];
+const CHAPTERS = ["flow", "tooling", "guardrails", "review", "enablement", "planning", "offer"];
 /** Anchors that moved to Wins & cases, and where they land now (relative to the locale root). */
 const MOVED: Record<string, string> = {
   results: "wins/#results",
@@ -23,7 +23,7 @@ const MOVED: Record<string, string> = {
 const DIAGRAMS: Record<string, string> = {
   "flow-layers": "flow",
   "tool-map": "tooling",
-  "review-flow": "guardrails",
+  "review-flow": "review",
   "role-matrix": "enablement",
   "decision-trail": "planning",
 };
@@ -259,13 +259,16 @@ for (const locale of LOCALES) {
       });
     }
 
-    test("the gates chapter carries the review across perspectives and models", async ({ page }) => {
-      await page.goto(chapterUrl("guardrails"));
-      await expect(page.locator("[data-diagram=review-flow]")).toHaveCount(1);
-      // Its long read sits in its own collapsed detail, after the gates' own.
+    test("the review chapter shows its flow up front and keeps the method in its detail", async ({ page }) => {
+      await page.goto(chapterUrl("review"));
+      await expect(page.locator("article [data-glance]")).toHaveCount(1);
+      await expect(page.locator("article [data-diagram=review-flow]")).toHaveCount(1);
       const details = page.locator("article [data-detail]");
-      await expect(details).toHaveCount(2);
-      expect(await details.nth(1).locator("dl.facts").count()).toBeGreaterThanOrEqual(5);
+      await expect(details).toHaveCount(1);
+      expect(await details.locator("dl.facts").count()).toBeGreaterThanOrEqual(5);
+      // The gates chapter no longer carries it.
+      await page.goto(chapterUrl("guardrails"));
+      await expect(page.locator("[data-diagram=review-flow]")).toHaveCount(0);
     });
 
     test("the offer chapter shows the three offer cards; the calls to action live once, in the footer", async ({ page }) => {

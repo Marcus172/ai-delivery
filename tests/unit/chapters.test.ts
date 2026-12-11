@@ -8,7 +8,7 @@ import { LOCALES, type Locale } from "../../src/i18n/locales";
 
 const CONTENT = join(__dirname, "../../src/content");
 const ROOT = join(CONTENT, "ai-delivery");
-const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "enablement", "planning", "offer"] as const;
+const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "review", "enablement", "planning", "offer"] as const;
 const CASE_IDS = ["brand-voice", "accessibility", "tailwind", "stack", "security"] as const;
 
 type Chapter = { file: string; id: string; order: number; title: string; summary: string; teaser?: string; body: string };
@@ -62,7 +62,7 @@ describe("ai-delivery chapters", () => {
     for (const c of ALL) expect(`${c.title} ${c.summary} ${c.teaser ?? ""}`, c.file).not.toMatch(/&[#\w]+;/);
   });
 
-  it("exist for both locales, all seven", () => {
+  it("exist for both locales, all eight", () => {
     for (const l of LOCALES) expect(BY_LOCALE[l].map((c) => c.id), l).toEqual([...CHAPTER_IDS]);
   });
 

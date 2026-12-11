@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-export const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "enablement", "planning", "offer"] as const;
+export const CHAPTER_IDS = ["principle", "flow", "tooling", "guardrails", "review", "enablement", "planning", "offer"] as const;
 
 export type ChapterId = (typeof CHAPTER_IDS)[number];
 

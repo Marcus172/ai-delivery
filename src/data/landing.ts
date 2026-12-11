@@ -44,8 +44,8 @@ export const LANDING = {
       page: "ai-delivery" as const,
       title: l("AI Delivery", "AI Delivery"),
       body: l(
-        "How the system works: principle, flow, tooling, guardrails, enablement, planning and the offer.",
-        "Jak systém funguje: princip, flow, nástroje, mantinely, enablement, plánování a nabídka.",
+        "How the system works: principle, flow, tooling, guardrails, review, enablement, planning and the offer.",
+        "Jak systém funguje: princip, flow, nástroje, mantinely, review, enablement, plánování a nabídka.",
       ),
     },
     {

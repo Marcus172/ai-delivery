@@ -268,6 +268,26 @@ for (const locale of LOCALES) {
       expect(outside).not.toMatch(/front[-\s]?end/i);
     });
 
+    test("the gates chapter links to the review method page, which keeps AI Delivery current and leads back", async ({ page }) => {
+      await page.goto(URL[locale]);
+      const prefix = locale === "en" ? "/ai-delivery/" : "/ai-delivery/cs/";
+      const link = page.locator(`section#guardrails a[href="${prefix}ai-delivery/review/"]`);
+      await expect(link).toHaveCount(1);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${prefix}ai-delivery/review/$`));
+      await expect(page.locator("main h1")).toHaveCount(1);
+      await expect(page.locator("[data-diagram=review-flow]")).toHaveCount(1);
+      await expect(page.locator(`nav.rail a[href="${prefix}ai-delivery/"]`)).toHaveAttribute("aria-current", "true");
+      const ids = await page.locator("article h2").evaluateAll((els) => els.map((el) => el.id));
+      const hrefs = await page.locator("nav[data-practice-index] a").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+      expect(ids.length).toBeGreaterThan(0);
+      expect(hrefs).toEqual(ids.map((x) => `#${x}`));
+      await expect(page.locator("a.back")).toHaveAttribute("href", `${prefix}ai-delivery/#guardrails`);
+      const html = await page.content();
+      expect(html).not.toMatch(/bank|banc|ratchet|ráčn/i);
+      for (const rule of cvOnly) expect(matchesRule(rule, html), rule.label).toBe(false);
+    });
+
     test("names no bank, no client industry, no cv-only term, no banned words", async ({ page }) => {
       await page.goto(URL[locale]);
       const html = await page.content();

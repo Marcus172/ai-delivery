@@ -11,6 +11,11 @@ export const CASE_IDS = ["brand-voice", "accessibility", "tailwind", "stack", "s
 
 export type CaseId = (typeof CASE_IDS)[number];
 
+/** Method pages under AI Delivery, one general principle each. The id is the URL segment in both locales. */
+export const PRACTICE_IDS = ["review"] as const;
+
+export type PracticeId = (typeof PRACTICE_IDS)[number];
+
 /**
  * AI Delivery chapters, one MDX file per locale and chapter. Entry id = `<locale>/<NN>-<chapter id>`;
  * the chapter id in frontmatter is identical across locales so anchors survive the language switch.
@@ -50,4 +55,14 @@ const results = defineCollection({
   }),
 });
 
-export const collections = { aiDelivery, cases, results };
+/** Method pages under AI Delivery, one MDX file per locale and page: `<locale>/<id>.mdx`. */
+const practices = defineCollection({
+  loader: glob({ base: "./src/content/practices", pattern: "**/*.mdx" }),
+  schema: z.object({
+    id: z.enum(PRACTICE_IDS),
+    title: z.string().min(1),
+    summary: z.string().min(1),
+  }),
+});
+
+export const collections = { aiDelivery, cases, results, practices };

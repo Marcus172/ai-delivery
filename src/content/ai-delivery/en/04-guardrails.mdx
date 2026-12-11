@@ -5,8 +5,10 @@ title: "Gates that hold without AI"
 summary: "Every rule for the agent costs context, so the rules stay short and their size is measured. Whatever a machine can check is checked by code, never left to a prompt, and the agent setup itself has regression tests."
 ---
 import { Detail, GatesTable, Glance, Note, Point, Stat } from "../../../components/chapter";
+import { subPagePath } from "../../../i18n/routes";
 
 export const locale = "en";
+export const review = subPagePath(locale, "ai-delivery", "review");
 
 <Glance locale={locale}>
   <Point locale={locale} title="Scripts first, a lean context" stat="context-diet">
@@ -24,6 +26,8 @@ export const locale = "en";
 </Glance>
 
 <GatesTable locale={locale} />
+
+A gate checks what a machine can check. For a large, finished piece of code there is a deeper review on top: independent perspectives, three models on each, a debate over their differences, and a person who decides what gets fixed. The method has its own page: <a href={review}>review across perspectives and models</a>.
 
 <Detail locale={locale}>
 

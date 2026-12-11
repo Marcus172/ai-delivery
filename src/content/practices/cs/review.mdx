@@ -1,0 +1,108 @@
+---
+id: review
+title: "Review přes perspektivy a modely"
+summary: "Velký kus kódu se nereviduje jedním pohledem. Rozdělí se na nezávislé perspektivy a každou zkoumají tři researcheři na třech různých modelech: nejdřív každý sám, pak v diskusi nad rozdíly, kterou vede manažer perspektivy. Orchestrátor nakonec všechno spojí do jednoho reportu. Zadání, rozsah, start i triáž nálezů zůstávají na člověku a kód se během review nemění."
+---
+import { Fact, Facts, Glance, Point, ReviewFlow } from "../../../components/chapter";
+
+export const locale = "cs";
+
+<Glance locale={locale}>
+  <Point locale={locale} title="Jeden agent, jedna perspektiva">
+    Užší otázka dává hlubší odpověď. Každá perspektiva má jednu hlavní otázku a&nbsp;vymezuje, co do ní nepatří.
+  </Point>
+  <Point locale={locale} title="Tři modely, jedna otázka">
+    Různé modely mají různá slepá místa. Shoda všech tří je silný signál, nález jediného modelu se ověřuje v&nbsp;kódu.
+  </Point>
+  <Point locale={locale} title="Diskuse před verdiktem">
+    Modely čtou studie ostatních, obhajují nebo opravují své pozice a&nbsp;hájí současný kód dřív, než se nález dostane do reportu.
+  </Point>
+  <Point locale={locale} title="Rozhoduje člověk">
+    Review kód nemění. Co se opraví, kdy a&nbsp;kde, rozhodne člověk až nad reportem.
+  </Point>
+</Glance>
+
+<ReviewFlow locale={locale} />
+
+## Principy
+
+<Facts label="Devět principů, na kterých proces stojí">
+  <Fact k="Jeden agent, jedna perspektiva">Užší otázka dává hlubší odpověď. Co agent zahlédne mimo svou perspektivu, jen krátce poznamená a&nbsp;orchestrátor to předá dál.</Fact>
+  <Fact k="Izolace briefu">Researcher dostane otázku a&nbsp;mapu kódu, ne hypotézy orchestrátora. Agent, kterému podáte hypotézu, ji obvykle vrátí potvrzenou. Researcheři o&nbsp;sobě nevědí.</Fact>
+  <Fact k="Čistý research">Starší review stejného kódu nečte nikdo. Každý závěr vzniká z&nbsp;dnešního kódu.</Fact>
+  <Fact k="Tři modely, jedna otázka">Shoda mezi modely (3/3, 2/3, 1/3) je samostatná informace. Modely jsou nejméně od dvou poskytovatelů; researcheři běží jako agenti Claude Code a&nbsp;Codex, všichni na nejvyšším reasoning effortu.</Fact>
+  <Fact k="Důkaz místo dojmu">U&nbsp;každého nálezu je úroveň ověření: proven, traced, nebo suspected. Co jde dokázat testem, dokazuje dočasný test. Ten se uloží stranou a&nbsp;z&nbsp;repozitáře se smaže.</Fact>
+  <Fact k="Všechno, ale tříděné">Hlásí se i&nbsp;nity a&nbsp;nic se neškrtá kvůli délce. Vyvrácený nález se nemaže, přesune se do sekce „Vyvráceno“ i&nbsp;s&nbsp;důvodem.</Fact>
+  <Fact k="Review kód nemění">Žádný trackovaný soubor, žádný commit, nic ven do trackeru ani na hosting kódu. Co se opraví a&nbsp;kdy, rozhodne člověk až nad reportem.</Fact>
+  <Fact k="Diskuse před závěrem">Manažer nerozhoduje rozpory od stolu. Nejdřív je modely proberou nad maticí: pozice, nový důkaz, kritika ostatních, oprava vlastní studie. Manažer rozhoduje až to, co ani diskuse neuzavřela.</Fact>
+  <Fact k="Obhájce současného kódu">Kód funguje a&nbsp;plní účel. Každý model proto u&nbsp;nejzávažnějších nálezů napíše nejsilnější poctivý argument, proč je současný stav správně. Nález, který ho nepřežije, do reportu nepatří.</Fact>
+</Facts>
+
+## Čtyři role
+
+Každá role dostane jen to, co potřebuje, a&nbsp;hranice mezi rolemi drží research nezávislý.
+
+<Facts label="Role, co každá dělá, dostane a vrací">
+  <Fact k="Člověk">Formuluje cíl, rozhoduje otevřené otázky, schvaluje briefy, dává pokyn ke startu a&nbsp;triážuje výsledek. Dostane návrh postupu s&nbsp;doporučením u&nbsp;každé otázky; vrací rozhodnutí a&nbsp;po review i&nbsp;to, co opravit, kdy a&nbsp;kde.</Fact>
+  <Fact k="Orchestrátor">Navrhne perspektivy, napíše briefy a&nbsp;spustí manažery perspektiv. Na konci spáruje poznámky z&nbsp;okraje každé perspektivy, najde témata napříč perspektivami, hlavní nálezy sám ověří a&nbsp;složí report pro tým, vedle něj surová data.</Fact>
+  <Fact k="Manažer perspektivy">Spustí tři researchery se stejným briefem, z&nbsp;jejich studií sestaví matici shod a&nbsp;rozporů, vede kolo diskuse a&nbsp;kolo sbíhání, když body zůstanou otevřené. Pak sloučí nálezy a&nbsp;v&nbsp;kódu sám ověří, co diskuse neuzavřela. Sám primárně nezkoumá.</Fact>
+  <Fact k="Researcher">Zkoumá jednu perspektivu sám, co jde, dokazuje testy a&nbsp;hlásí všechno včetně nitů. V&nbsp;diskusních kolech čte studie ostatních modelů téže perspektivy, obhajuje nebo opravuje své pozice a&nbsp;hledá společný návrh. Další agenty nespouští.</Fact>
+</Facts>
+
+## Perspektivy
+
+Seznam se mění podle kódu, kostra zůstává. Každá perspektiva má jednu hlavní otázku a&nbsp;vymezuje, co do ní nepatří.
+
+<Facts label="Devět perspektiv a hlavní otázka každé z nich">
+  <Fact k="Architektura">Vrstvy, směr závislostí, kontrakt modulu, veřejné API, kdo vlastní který stav, rozšiřitelnost a&nbsp;soulad kódu se zapsanými architektonickými rozhodnutími.</Fact>
+  <Fact k="Konzistence">Srovnávací matice sourozeneckých modulů proti referenční šabloně. Každá odchylka je buď záměr, který je někde zapsaný, nebo nález s&nbsp;jedním sjednoceným tvarem.</Fact>
+  <Fact k="Data a správnost">Skutečné chyby: plánování, cache a&nbsp;oddělení dat mezi uživateli, perzistence, mapování dat. Co jde dokázat testem, je dokázané.</Fact>
+  <Fact k="Business">Dělá každá funkce, co říká specifikace? Odchylky a&nbsp;mezery ve specifikaci formulované jako otázky na analytika.</Fact>
+  <Fact k="Oči nového seniora">Projít dokumentaci jako nováček, přidat funkci „na papíře“, posoudit pojmenování, komentáře a&nbsp;soulad dokumentace s&nbsp;kódem.</Fact>
+  <Fact k="Testy">Je testový kód užitečné pokrytí, nebo balast? Mezery, duplicity, jestli by testy chytily záměrnou mutaci a&nbsp;které stavy pokrývají stories.</Fact>
+  <Fact k="UI, přístupnost, i18n">Design systém a&nbsp;jeho tokeny, grafy, přístupnost včetně drag &amp; drop, překladové klíče, jednotné stavy načítání, chyby a&nbsp;prázdných dat.</Fact>
+  <Fact k="Šev se zbytkem">Jak aplikace kód montuje, feature flagy, závislosti oběma směry, mocky a&nbsp;schémata, soužití s&nbsp;předchozí verzí, tooling a&nbsp;hranice bundlu.</Fact>
+  <Fact k="Výkon">Waterfall dotazů, kaskády re-renderů, velikost bundlu a&nbsp;lazy loading, zápisy do úložiště, úklid. U&nbsp;každého nálezu odhad dopadu.</Fact>
+</Facts>
+
+## Společný jazyk nálezů
+
+Každý nález nese závažnost a&nbsp;úroveň ověření, takže jde nálezy různých modelů a&nbsp;perspektiv sloučit a&nbsp;seřadit.
+
+<Facts label="Pět závažností">
+  <Fact k="critical">Špatná data, data jiného uživatele, bezpečnost, ztráta uložených dat.</Fact>
+  <Fact k="high">Skutečná chyba v&nbsp;chování nebo nesoulad, který bude bolet uživatele nebo dalšího autora.</Fact>
+  <Fact k="medium">Slabé místo návrhu, které zdražuje změny nebo svádí k&nbsp;chybě.</Fact>
+  <Fact k="low">Nekonzistence, drobná nepřesnost, chybějící „proč“.</Fact>
+  <Fact k="nit">Kosmetika: pojmenování, pořadí, komentář, překlep, mrtvý kód.</Fact>
+</Facts>
+
+<Facts label="Tři úrovně ověření">
+  <Fact k="proven">Prokázal to dočasný test nad skutečným kódem. Tělo testu je uložené stranou.</Fact>
+  <Fact k="traced">Dohledáno v&nbsp;kódu s&nbsp;konkrétním `file:line` celé cesty.</Fact>
+  <Fact k="suspected">Podezření. U&nbsp;nálezu je napsané, co by ho potvrdilo.</Fact>
+</Facts>
+
+Pevný tvar má i&nbsp;to, co která role píše:
+
+- **Studie researchera:** shrnutí, silné stránky s&nbsp;`file:line`, nálezy (závažnost, ověření, kde, co, proč na tom záleží, scénář, návrh), vzory k&nbsp;sjednocení s&nbsp;cílovým tvarem, co zahlédl mimo perspektivu a&nbsp;co neprověřil.
+- **Matice manažera:** na čem se shodnou všichni tři a&nbsp;kde se rozcházejí: opačné tvrzení o&nbsp;stejném místě, jiná závažnost, vážný nález jediného modelu, jiný cílový tvar vzoru. Na konci je riziko společného slepého místa. Po kole 1 se matice rozdělí na uzavřené body a&nbsp;body stále otevřené.
+- **Report perspektivy:** verdikt, sloučené nálezy se shodou po diskusi, posuny pozic a&nbsp;protiargument obhájce, trvající nesouhlas s&nbsp;rozhodnutím manažera, sekce „Vyvráceno“ a&nbsp;co perspektiva nepokryla.
+
+## Jak to spustit
+
+1. **Změřit.** Řádky a&nbsp;soubory po druzích: kód, testy, stories, dokumentace. Čísla říkají, kolik perspektiv a&nbsp;agentů dává smysl.
+2. **Zadat cíl, ne úkol.** Přes čtenáře nebo výsledek („nový senior se na to podívá a&nbsp;řekne: tohle je fakt dobře odvedená práce“), ne přes činnost. Říct, jestli se kód smí měnit. Tady ne.
+3. **Nechat si zadání převyprávět.** Agent popíše, jak zadání chápe, a&nbsp;ke každé otevřené otázce dá doporučení. Teprve pak se rozhoduje. Nedorozumění se tu opraví za minutu, po desítkách běhů agentů by stálo hodiny.
+4. **Zvolit perspektivy.** Kostru z&nbsp;této stránky přizpůsobit kódu. Každá perspektiva potřebuje jednu jasnou otázku a&nbsp;vymezení toho, co do ní nepatří.
+5. **Napsat briefy do souborů.** Společná pravidla pro researchery, brief manažera, brief každé perspektivy a&nbsp;zadání každého diskusního kola. Přečíst je dřív, než se cokoli spustí: brief je jediný kontext, který agent dostane.
+6. **Spustit na výslovný pokyn.** Každou perspektivu vede manažer se třemi modely: studie, matice, kolo 1, podle potřeby kolo 2, report.
+7. **Syntéza.** Orchestrátor spáruje poznámky z&nbsp;okrajů perspektiv, najde témata napříč perspektivami a&nbsp;hlavní nálezy sám ověří.
+8. **Triáž.** Nad reportem rozhodne člověk, co se opraví, kdy a&nbsp;kde. Nálezy se zapisují do plánu, ne rovnou do kódu.
+
+## Kdy se to vyplatí
+
+<Facts label="Kdy se metoda vyplatí a kdy ne">
+  <Fact k="Vyplatí se">Velký, hotový a&nbsp;fungující celek, který má dlouho žít a&nbsp;růst: knihovna, doména, rámec. Hledáte rafinaci, sjednocení a&nbsp;skryté chyby, ne opravu jedné věci.</Fact>
+  <Fact k="Nevyplatí se">Malý pull request, jedna chyba, rozpracovaný kód. Tam stačí jeden reviewer nebo běžné review. Několik perspektiv po třech modelech ve dvou až třech kolech znamená desítky běhů agentů na nejvyšším reasoning effortu: hodiny a&nbsp;velký objem tokenů.</Fact>
+</Facts>

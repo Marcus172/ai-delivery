@@ -37,10 +37,11 @@ const CASES = Object.fromEntries(LOCALES.map((l) => [l, chapters(l, join(CONTENT
 const RESULTS = Object.fromEntries(
   LOCALES.map((l) => [l, parse(`results/${l}.mdx`, readFileSync(join(CONTENT, "results", `${l}.mdx`), "utf8"))]),
 ) as Record<Locale, Chapter>;
-/** Every MDX body on the site: AI Delivery chapters, case pages and Results. The copy rules hold for all of them. */
-const ALL = LOCALES.flatMap((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l]]);
+const PRACTICES = Object.fromEntries(LOCALES.map((l) => [l, chapters(l, join(CONTENT, "practices"))])) as Record<Locale, Chapter[]>;
+/** Every MDX body on the site: AI Delivery chapters, case pages, Results and method pages. The copy rules hold for all of them. */
+const ALL = LOCALES.flatMap((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l], ...PRACTICES[l]]);
 const DIAGRAM_RE =
-  /<(AuditShape|Steps|A11yLifecycle|A11yAgents|FlowBand|FlowLayers|ToolMap|GatesTable|RoleMatrix|DecisionTrail|PersonaPipeline|TestPyramid|MigrationBand|ResultsGrid|OfferCards|ToolLayers|Glance|Point|Facts|Fact|Detail)\b/g;
+  /<(AuditShape|Steps|A11yLifecycle|A11yAgents|FlowBand|FlowLayers|ToolMap|GatesTable|RoleMatrix|DecisionTrail|PersonaPipeline|ReviewFlow|TestPyramid|MigrationBand|ResultsGrid|OfferCards|ToolLayers|Glance|Point|Facts|Fact|Detail)\b/g;
 const diagrams = (c: Chapter) => [...c.body.matchAll(DIAGRAM_RE)].map((m) => m[1]);
 
 const denylist = loadDenylistText();
@@ -94,12 +95,12 @@ describe("ai-delivery chapters", () => {
   it("embed the same Stat ids in the same order in both locales, and every id resolves", () => {
     const ids = (c: Chapter) => [...c.body.matchAll(/<Stat\s[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
     for (const c of ALL) for (const id of ids(c)) expect(() => metric(id), `${c.file}: ${id}`).not.toThrow();
-    const [en, cs] = LOCALES.map((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l]]);
+    const [en, cs] = LOCALES.map((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l], ...PRACTICES[l]]);
     for (const [i, c] of en.entries()) expect(ids(cs[i]), c.file).toEqual(ids(c));
   });
 
   it("embed the same diagrams in both locales", () => {
-    const [en, cs] = LOCALES.map((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l]]);
+    const [en, cs] = LOCALES.map((l) => [...BY_LOCALE[l], ...CASES[l], RESULTS[l], ...PRACTICES[l]]);
     for (const [i, c] of en.entries()) expect(diagrams(cs[i]), c.file).toEqual(diagrams(c));
     // Spec §5.3: every chapter has at least one diagram; a Stat is a figure, not a visual.
     for (const c of BY_LOCALE.en) expect(diagrams(c).length, `${c.id} has a diagram`).toBeGreaterThan(0);
@@ -142,6 +143,15 @@ describe("ai-delivery chapters", () => {
 
   it("label 5–10× as an estimate only through its metric, never inline", () => {
     for (const c of ALL) expect(c.body, c.file).not.toMatch(/5\s?[–-]\s?10\s?×/);
+  });
+});
+
+describe("method pages", () => {
+  it("exist in both locales with the same ids, each with a real diagram", () => {
+    const [en, cs] = LOCALES.map((l) => PRACTICES[l].map((c) => c.id));
+    expect(en.length).toBeGreaterThan(0);
+    expect(cs).toEqual(en);
+    for (const c of PRACTICES.en) expect(diagrams(c).some((d) => !["Glance", "Point", "Facts", "Fact", "Detail"].includes(d)), c.id).toBe(true);
   });
 });
 

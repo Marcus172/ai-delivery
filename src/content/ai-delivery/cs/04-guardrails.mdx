@@ -5,8 +5,10 @@ title: "Brány, které platí i bez AI"
 summary: "Každé pravidlo pro agenta stojí kontext, proto jsou pravidla krátká a jejich velikost se měří. Co umí zkontrolovat stroj, kontroluje kód, nikdy to nezůstane na promptu, a samotný AI setup má vlastní regresní testy."
 ---
 import { Detail, GatesTable, Glance, Note, Point, Stat } from "../../../components/chapter";
+import { subPagePath } from "../../../i18n/routes";
 
 export const locale = "cs";
+export const review = subPagePath(locale, "ai-delivery", "review");
 
 <Glance locale={locale}>
   <Point locale={locale} title="Nejdřív skripty, štíhlý kontext" stat="context-diet">
@@ -24,6 +26,8 @@ export const locale = "cs";
 </Glance>
 
 <GatesTable locale={locale} />
+
+Brána kontroluje, co umí zkontrolovat stroj. Pro velký hotový kus kódu je nad tím hlubší review: nezávislé perspektivy, na každé tři modely, diskuse nad rozdíly a&nbsp;člověk, který rozhodne, co se opraví. Metoda má vlastní stránku: <a href={review}>review přes perspektivy a&nbsp;modely</a>.
 
 <Detail locale={locale}>
 
